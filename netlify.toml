@@ -1,0 +1,23 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # MONGODB_DB is just a database name, not a credential. Its value is a common
+  # word (it also matches the Cloudinary upload folder), so exclude it from
+  # secrets scanning to avoid false positives.
+  SECRETS_SCAN_OMIT_KEYS = "MONGODB_DB"
+
+[functions]
+  node_bundler = "esbuild"
+
+[dev]
+  command = "npm run dev:vite"
+  targetPort = 5173
+  port = 8888
+
+# SPA fallback (functions with custom paths under /api/* are matched first)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

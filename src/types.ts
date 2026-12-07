@@ -15,12 +15,22 @@ export interface StatusTag {
   schedule?: LiveSchedule;
 }
 
+export interface ColorConfig {
+  logo: string[];
+  nameTitle: string[];
+  projectHover: string[];
+  emailHover: string[];
+  navHover: string;
+  skillHover: string;
+}
+
 export interface Settings {
   name: string; role: string; tagline: string; available: string; email: string;
   links: { label: string; href: string }[];
   keyboardTyping?: boolean;
   highlightTitleOnType?: boolean;
   statusTags?: StatusTag[];
+  colors?: Partial<ColorConfig>;
 }
 export interface Skill extends Doc { group: string; name: string }
 export interface Project extends Doc {

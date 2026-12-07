@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useContent } from "../lib/useContent";
 import { img } from "../lib/cloudinary";
+import { buildAuroraBackground, buildLinearGradient, resolveColors } from "../lib/colors";
 import { BouncyName } from "../components/BouncyName";
 import { KeyboardBackdrop } from "../components/KeyboardBackdrop";
 import { SkillsBackdrop } from "../components/SkillsBackdrop";
@@ -30,13 +31,23 @@ export default function Home() {
   const activeLetterIndex =
     !highlightTitleOnType || activeChar === " " ? -1 : s.name.slice(0, step).replace(/ /g, "").length;
 
+  const colors = resolveColors(s.colors);
+  const themeVars = {
+    "--name-bg": buildAuroraBackground(colors.nameTitle),
+    "--project-hover-bg": buildLinearGradient("120deg", colors.projectHover),
+    "--email-hover-bg": buildLinearGradient("120deg", colors.emailHover),
+    "--nav-hover-color": colors.navHover,
+    "--skill-hover-color": colors.skillHover,
+  } as CSSProperties;
+
   return (
-    <>
+    <div style={themeVars}>
       <header className="sticky top-0 z-40 bg-lilac/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
           <a
             href="#top"
-            className="rounded-lg bg-[linear-gradient(135deg,#facc15_0%,#38bdf8_38%,#34d399_76%,#f472b6_100%)] px-2.5 py-0.5 font-display text-2xl font-extrabold text-slate-950 shadow-md shadow-sky-500/20 transition-transform duration-200 hover:scale-105"
+            style={{ background: `linear-gradient(135deg, ${colors.logo.join(", ")})` }}
+            className="rounded-lg px-2.5 py-0.5 font-display text-2xl font-extrabold text-slate-950 shadow-md shadow-sky-500/20 transition-transform duration-200 hover:scale-105"
           >
             {s.name.split(" ").map((w) => w[0]).join("")}
           </a>
@@ -49,7 +60,7 @@ export default function Home() {
               <a
                 key={href}
                 href={href}
-                className={`${mobile ? "inline-block" : "hidden sm:inline-block"} relative py-0.5 transition-all duration-200 hover:-translate-y-0.5 hover:text-flame after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-flame after:transition-transform after:duration-200 hover:after:scale-x-100`}
+                className={`${mobile ? "inline-block" : "hidden sm:inline-block"} nav-link-hover relative py-0.5 transition-all duration-200 hover:-translate-y-0.5 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100`}
               >
                 {label}
               </a>
@@ -84,7 +95,7 @@ export default function Home() {
                     <h3 className="font-display text-xl font-semibold">{g}</h3>
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {skills.filter((k) => k.group === g).map((k) => (
-                        <li key={k._id ?? k.name} className="rounded-full border-2 border-ink bg-paper px-3 py-0.5 text-[0.95rem] font-medium transition hover:-rotate-3 hover:scale-105 hover:border-emerald-400 hover:text-emerald-400 hover:shadow-[0_0_14px_rgba(52,211,153,0.6),inset_0_0_8px_rgba(52,211,153,0.2)]">
+                        <li key={k._id ?? k.name} className="skill-tag-hover rounded-full border-2 border-ink bg-paper px-3 py-0.5 text-[0.95rem] font-medium transition hover:-rotate-3 hover:scale-105">
                           {k.name}
                         </li>
                       ))}
@@ -189,6 +200,6 @@ export default function Home() {
       </footer>
 
       <BackToTop />
-    </>
+    </div>
   );
 }

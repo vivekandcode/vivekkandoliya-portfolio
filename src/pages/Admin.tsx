@@ -2,6 +2,9 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { img } from "../lib/cloudinary";
 import { Button } from "../components/Button";
+import { Checkbox } from "../components/Checkbox";
+import { CollapsibleSection } from "../components/CollapsibleSection";
+import { ColorSettings } from "../components/ColorSettings";
 import { isWithinSchedule } from "../components/StatusTags";
 import type { Achievement, GalleryItem, LiveSchedule, Project, Settings, Skill, StatusTag } from "../types";
 
@@ -84,9 +87,8 @@ function SkillsManager() {
   );
 
   return (
-    <section className="grid gap-4">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-2xl font-extrabold">Skills</h2>
+    <div className="grid gap-4">
+      <div className="flex justify-end">
         <button type="button" className={btn} onClick={() => setShowNewGroup((v) => !v)}>
           {showNewGroup ? "Cancel" : "+ New Group"}
         </button>
@@ -134,7 +136,7 @@ function SkillsManager() {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -154,8 +156,7 @@ function GalleryManager() {
   };
 
   return (
-    <section className="grid gap-4">
-      <h2 className="font-display text-2xl font-extrabold">Gallery</h2>
+    <div className="grid gap-4">
       <input type="file" accept="image/*" multiple disabled={busy} onChange={(e) => upload(e.target.files)} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {items.map((g) => (
@@ -165,7 +166,7 @@ function GalleryManager() {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -231,10 +232,7 @@ function ProjectsManager() {
         <input name="live" defaultValue={p?.live} placeholder="Live URL (optional)" className={input} />
         <input name="repo" defaultValue={p?.repo} placeholder="Repo URL (optional)" className={input} />
       </div>
-      <label className="flex items-center gap-2 text-sm font-medium">
-        <input type="checkbox" name="visible" defaultChecked={p ? p.visible !== false : true} />
-        Visible on site
-      </label>
+      <Checkbox name="visible" label="Visible on site" defaultChecked={p ? p.visible !== false : true} />
       <div className="flex gap-2">
         <Button isLoading={busy}>{p ? "Save" : "Create Project"}</Button>
         {onCancel && <Button type="button" disabled={busy} onClick={onCancel}>Cancel</Button>}
@@ -243,9 +241,8 @@ function ProjectsManager() {
   );
 
   return (
-    <section className="grid gap-4">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-2xl font-extrabold">Projects</h2>
+    <div className="grid gap-4">
+      <div className="flex justify-end">
         <button type="button" className={btn} onClick={() => setShowNew((v) => !v)}>
           {showNew ? "Cancel" : "+ New Project"}
         </button>
@@ -280,7 +277,7 @@ function ProjectsManager() {
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }
 
@@ -345,9 +342,8 @@ function MilestonesManager() {
   );
 
   return (
-    <section className="grid gap-4">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-2xl font-extrabold">Milestones</h2>
+    <div className="grid gap-4">
+      <div className="flex justify-end">
         <button type="button" className={btn} onClick={() => setShowNew((v) => !v)}>
           {showNew ? "Cancel" : "+ New Milestone"}
         </button>
@@ -380,7 +376,7 @@ function MilestonesManager() {
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }
 
@@ -402,26 +398,19 @@ function AnimationSettings() {
   };
 
   return (
-    <section className="grid gap-3 rounded-xl border-2 border-ink bg-paper p-4">
-      <h2 className="font-display text-2xl font-extrabold">Animations</h2>
-      <label className="flex cursor-pointer items-center gap-3 font-medium">
-        <input
-          type="checkbox"
-          checked={keyboardTyping}
-          onChange={(e) => update({ keyboardTyping: e.target.checked })}
-        />
-        Keyboard type animation
-      </label>
-      <label className={`flex items-center gap-3 font-medium ${keyboardTyping ? "cursor-pointer" : "cursor-not-allowed opacity-50"}`}>
-        <input
-          type="checkbox"
-          checked={highlightTitleOnType}
-          disabled={!keyboardTyping}
-          onChange={(e) => update({ highlightTitleOnType: e.target.checked })}
-        />
-        Highlight title text on type animation
-      </label>
-    </section>
+    <div className="grid gap-3">
+      <Checkbox
+        label="Keyboard type animation"
+        checked={keyboardTyping}
+        onChange={(e) => update({ keyboardTyping: e.target.checked })}
+      />
+      <Checkbox
+        label="Highlight title text on type animation"
+        checked={highlightTitleOnType}
+        disabled={!keyboardTyping}
+        onChange={(e) => update({ highlightTitleOnType: e.target.checked })}
+      />
+    </div>
   );
 }
 
@@ -474,30 +463,21 @@ function TagForm({
           required
           className={`${input} flex-1`}
         />
-        <label className="flex cursor-pointer items-center gap-1.5 text-sm font-medium">
-          <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
-          Show
-        </label>
-        <label className={`flex items-center gap-1.5 text-sm font-medium ${schedule.enabled ? "opacity-50" : "cursor-pointer"}`}>
-          <input
-            type="checkbox"
-            checked={live}
-            disabled={schedule.enabled}
-            onChange={(e) => setLive(e.target.checked)}
-          />
-          Live
-        </label>
+        <Checkbox label="Show" checked={show} onChange={(e) => setShow(e.target.checked)} />
+        <Checkbox
+          label="Live"
+          checked={live}
+          disabled={schedule.enabled}
+          onChange={(e) => setLive(e.target.checked)}
+        />
       </div>
 
       <div className="grid gap-2 border-t border-ink/15 pt-2">
-        <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold">
-          <input
-            type="checkbox"
-            checked={schedule.enabled}
-            onChange={(e) => setSchedule({ ...schedule, enabled: e.target.checked })}
-          />
-          Auto-set Live by schedule
-        </label>
+        <Checkbox
+          label="Auto-set Live by schedule"
+          checked={schedule.enabled}
+          onChange={(e) => setSchedule({ ...schedule, enabled: e.target.checked })}
+        />
         {schedule.enabled && (
           <div className="grid gap-2 pl-1">
             <div className="flex flex-wrap items-center gap-3">
@@ -522,14 +502,12 @@ function TagForm({
             </div>
             <div className="flex flex-wrap gap-3">
               {WEEKDAYS.map((day, idx) => (
-                <label key={day} className="flex cursor-pointer items-center gap-1.5 text-sm font-medium">
-                  <input
-                    type="checkbox"
-                    checked={schedule.days.includes(idx)}
-                    onChange={() => toggleDay(idx)}
-                  />
-                  {day}
-                </label>
+                <Checkbox
+                  key={day}
+                  label={day}
+                  checked={schedule.days.includes(idx)}
+                  onChange={() => toggleDay(idx)}
+                />
               ))}
             </div>
           </div>
@@ -580,9 +558,8 @@ function StatusTagsManager() {
     save(tags.map((t) => (t.id === id ? { ...t, show: !t.show } : t)));
 
   return (
-    <section className="grid gap-4 rounded-xl border-2 border-ink bg-paper p-4">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-2xl font-extrabold">Status Tags</h2>
+    <div className="grid gap-4">
+      <div className="flex justify-end">
         <button type="button" className={btn} onClick={() => setShowNew((v) => !v)}>
           {showNew ? "Cancel" : "+ New Tag"}
         </button>
@@ -617,10 +594,7 @@ function StatusTagsManager() {
                       </p>
                     )}
                   </div>
-                  <label className="flex cursor-pointer items-center gap-1.5 text-sm font-medium">
-                    <input type="checkbox" checked={t.show} onChange={() => toggleShow(t.id)} />
-                    Show
-                  </label>
+                  <Checkbox label="Show" checked={t.show} onChange={() => toggleShow(t.id)} />
                   <button className={btn} onClick={() => setEditingId(t.id)}>Edit</button>
                   <button className={btn} onClick={() => save(tags.filter((x) => x.id !== t.id))}>Delete</button>
                 </div>
@@ -629,7 +603,7 @@ function StatusTagsManager() {
           );
         })}
       </ul>
-    </section>
+    </div>
   );
 }
 
@@ -649,12 +623,29 @@ export default function Admin() {
           <button className={btn} onClick={async () => { await api.logout(); setState("out"); }}>Log out</button>
         </span>
       </header>
-      <AnimationSettings />
-      <StatusTagsManager />
-      <SkillsManager />
-      <ProjectsManager />
-      <MilestonesManager />
-      <GalleryManager />
+      <div className="grid gap-4">
+        <CollapsibleSection title="Animations">
+          <AnimationSettings />
+        </CollapsibleSection>
+        <CollapsibleSection title="Section Colors">
+          <ColorSettings />
+        </CollapsibleSection>
+        <CollapsibleSection title="Status Tags">
+          <StatusTagsManager />
+        </CollapsibleSection>
+        <CollapsibleSection title="Skills">
+          <SkillsManager />
+        </CollapsibleSection>
+        <CollapsibleSection title="Projects">
+          <ProjectsManager />
+        </CollapsibleSection>
+        <CollapsibleSection title="Milestones">
+          <MilestonesManager />
+        </CollapsibleSection>
+        <CollapsibleSection title="Gallery">
+          <GalleryManager />
+        </CollapsibleSection>
+      </div>
     </main>
   );
 }

@@ -35,7 +35,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
           <a
             href="#top"
-            className="rounded-lg bg-gradient-to-r from-sky-400 via-purple-500 to-pink-500 px-2.5 py-0.5 font-display text-2xl font-extrabold text-white shadow-md shadow-sky-500/20 transition-transform duration-200 hover:scale-105"
+            className="rounded-lg bg-[linear-gradient(135deg,#facc15_0%,#38bdf8_38%,#34d399_76%,#f472b6_100%)] px-2.5 py-0.5 font-display text-2xl font-extrabold text-slate-950 shadow-md shadow-sky-500/20 transition-transform duration-200 hover:scale-105"
           >
             {s.name.split(" ").map((w) => w[0]).join("")}
           </a>

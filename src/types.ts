@@ -1,10 +1,26 @@
 interface Doc { _id?: string; position?: number }
 
+export interface LiveSchedule {
+  enabled: boolean;
+  start: string;
+  end: string;
+  days: number[];
+}
+
+export interface StatusTag {
+  id: string;
+  label: string;
+  show: boolean;
+  live: boolean;
+  schedule?: LiveSchedule;
+}
+
 export interface Settings {
   name: string; role: string; tagline: string; available: string; email: string;
   links: { label: string; href: string }[];
   keyboardTyping?: boolean;
   highlightTitleOnType?: boolean;
+  statusTags?: StatusTag[];
 }
 export interface Skill extends Doc { group: string; name: string }
 export interface Project extends Doc {

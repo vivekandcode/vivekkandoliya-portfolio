@@ -1,6 +1,7 @@
 {
   "devCommand": "node ./node_modules/vite/bin/vite.js --port $PORT",
   "rewrites": [
+    { "source": "/api/admin/(.*)", "destination": "/api/admin" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

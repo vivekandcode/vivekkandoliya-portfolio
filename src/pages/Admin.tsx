@@ -1,26 +1,32 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { img } from "../lib/cloudinary";
-import type { Achievement, GalleryItem, Project, Settings, Skill } from "../types";
+import { Button } from "../components/Button";
+import { isWithinSchedule } from "../components/StatusTags";
+import type { Achievement, GalleryItem, LiveSchedule, Project, Settings, Skill, StatusTag } from "../types";
 
 const btn = "rounded-lg border-2 border-ink px-3 py-1 font-semibold hover:bg-sun disabled:opacity-40";
 const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
 
 function Login({ onDone }: { onDone: () => void }) {
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setBusy(true);
+    setError("");
     try {
       await api.login(new FormData(e.currentTarget).get("password") as string);
       onDone();
     } catch (err) { setError((err as Error).message); }
+    finally { setBusy(false); }
   };
   return (
     <form onSubmit={submit} className="mx-auto mt-32 grid max-w-sm gap-4 px-5">
       <h1 className="font-display text-4xl font-extrabold">Admin</h1>
       <input name="password" type="password" placeholder="Password" required autoFocus className={input} />
       {error && <p role="alert" className="font-semibold text-flame">{error}</p>}
-      <button className={btn}>Log in</button>
+      <Button isLoading={busy}>Log in</Button>
     </form>
   );
 }
@@ -31,27 +37,33 @@ function SkillsManager() {
   const [items, setItems] = useState<Skill[]>([]);
   const [showNewGroup, setShowNewGroup] = useState(false);
   const [addingGroup, setAddingGroup] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const load = () => api.list<Skill>("skills").then(setItems);
   useEffect(() => { load(); }, []);
 
   const addSkill = async (group: string, name: string) => {
-    await api.create<Skill>("skills", { group: group.trim(), name: name.trim() });
-    await load();
+    setBusy(true);
+    try {
+      await api.create<Skill>("skills", { group: group.trim(), name: name.trim() });
+      await load();
+    } finally { setBusy(false); }
   };
 
   const addNewGroup = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
     await addSkill(f.get("group") as string, f.get("name") as string);
-    e.currentTarget.reset();
+    form.reset();
     setShowNewGroup(false);
   };
 
   const addToGroup = async (e: FormEvent<HTMLFormElement>, group: string) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
     await addSkill(group, f.get("name") as string);
-    e.currentTarget.reset();
+    form.reset();
     setAddingGroup(null);
   };
 
@@ -84,7 +96,7 @@ function SkillsManager() {
         <form onSubmit={addNewGroup} className="flex flex-wrap gap-2 rounded-xl border-2 border-ink bg-paper p-3">
           <input name="group" placeholder="Group name (e.g. Frontend)" required autoFocus className={input} />
           <input name="name" placeholder="First skill" required className={input} />
-          <button className={btn}>Create Group</button>
+          <Button isLoading={busy}>Create Group</Button>
         </form>
       )}
 
@@ -105,7 +117,7 @@ function SkillsManager() {
             {addingGroup === group && (
               <form onSubmit={(e) => addToGroup(e, group)} className="flex flex-wrap gap-2">
                 <input name="name" placeholder={`New skill in ${group}`} required autoFocus className={input} />
-                <button className={btn}>Add</button>
+                <Button isLoading={busy}>Add</Button>
               </form>
             )}
 
@@ -161,6 +173,7 @@ function ProjectsManager() {
   const [items, setItems] = useState<Project[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showNew, setShowNew] = useState(false);
+  const [busy, setBusy] = useState(false);
   const load = () => api.list<Project>("projects").then(setItems);
   useEffect(() => { load(); }, []);
 
@@ -176,20 +189,27 @@ function ProjectsManager() {
 
   const create = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const created = await api.create<Project>("projects", parseForm(new FormData(e.currentTarget)));
-    setItems((prev) => [...prev, created]);
-    e.currentTarget.reset();
-    setShowNew(false);
-    await load();
+    const form = e.currentTarget;
+    setBusy(true);
+    try {
+      const created = await api.create<Project>("projects", parseForm(new FormData(form)));
+      setItems((prev) => [...prev, created]);
+      form.reset();
+      setShowNew(false);
+      await load();
+    } finally { setBusy(false); }
   };
 
   const update = async (e: FormEvent<HTMLFormElement>, id: string) => {
     e.preventDefault();
-    const patch = parseForm(new FormData(e.currentTarget));
-    await api.update("projects", id, patch);
-    setItems((prev) => prev.map((p) => (p._id === id ? { ...p, ...patch } : p)));
-    setEditingId(null);
-    await load();
+    setBusy(true);
+    try {
+      const patch = parseForm(new FormData(e.currentTarget));
+      await api.update("projects", id, patch);
+      setItems((prev) => prev.map((p) => (p._id === id ? { ...p, ...patch } : p)));
+      setEditingId(null);
+      await load();
+    } finally { setBusy(false); }
   };
 
   const move = async (i: number, dir: -1 | 1) => {
@@ -216,8 +236,8 @@ function ProjectsManager() {
         Visible on site
       </label>
       <div className="flex gap-2">
-        <button className={btn}>{p ? "Save" : "Create Project"}</button>
-        {onCancel && <button type="button" className={btn} onClick={onCancel}>Cancel</button>}
+        <Button isLoading={busy}>{p ? "Save" : "Create Project"}</Button>
+        {onCancel && <Button type="button" disabled={busy} onClick={onCancel}>Cancel</Button>}
       </div>
     </form>
   );
@@ -268,6 +288,7 @@ function MilestonesManager() {
   const [items, setItems] = useState<Achievement[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showNew, setShowNew] = useState(false);
+  const [busy, setBusy] = useState(false);
   const load = () => api.list<Achievement>("achievements").then(setItems);
   useEffect(() => { load(); }, []);
 
@@ -279,20 +300,27 @@ function MilestonesManager() {
 
   const create = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const created = await api.create<Achievement>("achievements", parseForm(new FormData(e.currentTarget)));
-    setItems((prev) => [...prev, created]);
-    e.currentTarget.reset();
-    setShowNew(false);
-    await load();
+    const form = e.currentTarget;
+    setBusy(true);
+    try {
+      const created = await api.create<Achievement>("achievements", parseForm(new FormData(form)));
+      setItems((prev) => [...prev, created]);
+      form.reset();
+      setShowNew(false);
+      await load();
+    } finally { setBusy(false); }
   };
 
   const update = async (e: FormEvent<HTMLFormElement>, id: string) => {
     e.preventDefault();
-    const patch = parseForm(new FormData(e.currentTarget));
-    await api.update("achievements", id, patch);
-    setItems((prev) => prev.map((m) => (m._id === id ? { ...m, ...patch } : m)));
-    setEditingId(null);
-    await load();
+    setBusy(true);
+    try {
+      const patch = parseForm(new FormData(e.currentTarget));
+      await api.update("achievements", id, patch);
+      setItems((prev) => prev.map((m) => (m._id === id ? { ...m, ...patch } : m)));
+      setEditingId(null);
+      await load();
+    } finally { setBusy(false); }
   };
 
   const move = async (i: number, dir: -1 | 1) => {
@@ -310,8 +338,8 @@ function MilestonesManager() {
       </div>
       <textarea name="detail" defaultValue={m?.detail} placeholder="Description" required rows={2} className={input} />
       <div className="flex gap-2">
-        <button className={btn}>{m ? "Save" : "Create Milestone"}</button>
-        {onCancel && <button type="button" className={btn} onClick={onCancel}>Cancel</button>}
+        <Button isLoading={busy}>{m ? "Save" : "Create Milestone"}</Button>
+        {onCancel && <Button type="button" disabled={busy} onClick={onCancel}>Cancel</Button>}
       </div>
     </form>
   );
@@ -369,9 +397,8 @@ function AnimationSettings() {
   const highlightTitleOnType = settings.highlightTitleOnType !== false;
 
   const update = async (patch: Partial<Settings>) => {
-    const next = { ...settings, ...patch };
-    setSettings(next);
-    await api.saveSettings(next);
+    setSettings({ ...settings, ...patch });
+    await api.saveSettings(patch);
   };
 
   return (
@@ -398,6 +425,214 @@ function AnimationSettings() {
   );
 }
 
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DEFAULT_SCHEDULE: LiveSchedule = { enabled: false, start: "09:00", end: "18:00", days: [1, 2, 3, 4, 5] };
+
+function TagForm({
+  initial,
+  busy,
+  onSave,
+  onCancel,
+}: {
+  initial?: StatusTag;
+  busy: boolean;
+  onSave: (tag: Omit<StatusTag, "id">) => Promise<void>;
+  onCancel?: () => void;
+}) {
+  const [label, setLabel] = useState(initial?.label ?? "");
+  const [show, setShow] = useState(initial?.show ?? true);
+  const [live, setLive] = useState(initial?.live ?? true);
+  const [schedule, setSchedule] = useState<LiveSchedule>(initial?.schedule ?? DEFAULT_SCHEDULE);
+
+  const toggleDay = (day: number) => {
+    const days = schedule.days.includes(day)
+      ? schedule.days.filter((d) => d !== day)
+      : [...schedule.days, day].sort();
+    setSchedule({ ...schedule, days });
+  };
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = label.trim();
+    if (!trimmed) return;
+    await onSave({ label: trimmed, show, live, schedule });
+    if (!initial) {
+      setLabel("");
+      setShow(true);
+      setLive(true);
+      setSchedule(DEFAULT_SCHEDULE);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="grid gap-3 rounded-xl border border-ink/25 bg-lilac/40 p-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <input
+          value={label}
+          onChange={(e) => setLabel(e.target.value)}
+          placeholder="Status label (e.g. Open to new projects)"
+          required
+          className={`${input} flex-1`}
+        />
+        <label className="flex cursor-pointer items-center gap-1.5 text-sm font-medium">
+          <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
+          Show
+        </label>
+        <label className={`flex items-center gap-1.5 text-sm font-medium ${schedule.enabled ? "opacity-50" : "cursor-pointer"}`}>
+          <input
+            type="checkbox"
+            checked={live}
+            disabled={schedule.enabled}
+            onChange={(e) => setLive(e.target.checked)}
+          />
+          Live
+        </label>
+      </div>
+
+      <div className="grid gap-2 border-t border-ink/15 pt-2">
+        <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold">
+          <input
+            type="checkbox"
+            checked={schedule.enabled}
+            onChange={(e) => setSchedule({ ...schedule, enabled: e.target.checked })}
+          />
+          Auto-set Live by schedule
+        </label>
+        {schedule.enabled && (
+          <div className="grid gap-2 pl-1">
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="flex items-center gap-2 text-sm font-medium">
+                Start
+                <input
+                  type="time"
+                  value={schedule.start}
+                  onChange={(e) => setSchedule({ ...schedule, start: e.target.value })}
+                  className={input}
+                />
+              </label>
+              <label className="flex items-center gap-2 text-sm font-medium">
+                End
+                <input
+                  type="time"
+                  value={schedule.end}
+                  onChange={(e) => setSchedule({ ...schedule, end: e.target.value })}
+                  className={input}
+                />
+              </label>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {WEEKDAYS.map((day, idx) => (
+                <label key={day} className="flex cursor-pointer items-center gap-1.5 text-sm font-medium">
+                  <input
+                    type="checkbox"
+                    checked={schedule.days.includes(idx)}
+                    onChange={() => toggleDay(idx)}
+                  />
+                  {day}
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="flex gap-2">
+        <Button isLoading={busy}>{initial ? "Save" : "Add Tag"}</Button>
+        {onCancel && <Button type="button" disabled={busy} onClick={onCancel}>Cancel</Button>}
+      </div>
+    </form>
+  );
+}
+
+function StatusTagsManager() {
+  const [tags, setTags] = useState<StatusTag[]>([]);
+  const [showNew, setShowNew] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    api.content().then((c) => {
+      const s = c.settings;
+      if (s.statusTags) setTags(s.statusTags);
+      else if (s.available) setTags([{ id: "default", label: s.available, show: true, live: true }]);
+    });
+  }, []);
+
+  const save = async (next: StatusTag[]) => {
+    setBusy(true);
+    try {
+      setTags(next);
+      await api.saveSettings({ statusTags: next });
+    } finally { setBusy(false); }
+  };
+
+  const create = async (data: Omit<StatusTag, "id">) => {
+    await save([...tags, { id: crypto.randomUUID(), ...data }]);
+    setShowNew(false);
+  };
+
+  const update = async (id: string, data: Omit<StatusTag, "id">) => {
+    await save(tags.map((t) => (t.id === id ? { ...t, ...data } : t)));
+    setEditingId(null);
+  };
+
+  const toggleShow = (id: string) =>
+    save(tags.map((t) => (t.id === id ? { ...t, show: !t.show } : t)));
+
+  return (
+    <section className="grid gap-4 rounded-xl border-2 border-ink bg-paper p-4">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-2xl font-extrabold">Status Tags</h2>
+        <button type="button" className={btn} onClick={() => setShowNew((v) => !v)}>
+          {showNew ? "Cancel" : "+ New Tag"}
+        </button>
+      </div>
+
+      {showNew && <TagForm busy={busy} onSave={create} onCancel={() => setShowNew(false)} />}
+
+      <ul className="grid gap-2">
+        {tags.map((t) => {
+          const isLive = t.schedule?.enabled ? isWithinSchedule(t.schedule) : t.live;
+          return (
+            <li key={t.id} className="grid gap-2 rounded-lg border border-ink/20 px-3 py-2">
+              {editingId === t.id ? (
+                <TagForm
+                  initial={t}
+                  busy={busy}
+                  onSave={(data) => update(t.id, data)}
+                  onCancel={() => setEditingId(null)}
+                />
+              ) : (
+                <div className="flex flex-wrap items-center gap-3">
+                  <span
+                    className={`size-2.5 rounded-full ${
+                      isLive ? "animate-pulse bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.9)]" : "bg-white"
+                    }`}
+                  />
+                  <div className="flex-1">
+                    <span className={`font-medium ${t.show ? "" : "opacity-50 line-through"}`}>{t.label}</span>
+                    {t.schedule?.enabled && (
+                      <p className="text-xs opacity-60">
+                        Scheduled: {t.schedule.start}–{t.schedule.end} ({t.schedule.days.map((d) => WEEKDAYS[d]).join(", ")})
+                      </p>
+                    )}
+                  </div>
+                  <label className="flex cursor-pointer items-center gap-1.5 text-sm font-medium">
+                    <input type="checkbox" checked={t.show} onChange={() => toggleShow(t.id)} />
+                    Show
+                  </label>
+                  <button className={btn} onClick={() => setEditingId(t.id)}>Edit</button>
+                  <button className={btn} onClick={() => save(tags.filter((x) => x.id !== t.id))}>Delete</button>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export default function Admin() {
   const [state, setState] = useState<"loading" | "out" | "in">("loading");
   useEffect(() => { api.me().then((r) => setState(r.admin ? "in" : "out")).catch(() => setState("out")); }, []);
@@ -415,6 +650,7 @@ export default function Admin() {
         </span>
       </header>
       <AnimationSettings />
+      <StatusTagsManager />
       <SkillsManager />
       <ProjectsManager />
       <MilestonesManager />

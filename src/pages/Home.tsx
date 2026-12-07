@@ -6,6 +6,7 @@ import { KeyboardBackdrop } from "../components/KeyboardBackdrop";
 import { SkillsBackdrop } from "../components/SkillsBackdrop";
 import { Section } from "../components/Section";
 import { BackToTop } from "../components/BackToTop";
+import { StatusTags } from "../components/StatusTags";
 
 export default function Home() {
   const { settings: s, skills, projects, achievements, gallery, reviews } = useContent();
@@ -64,9 +65,12 @@ export default function Home() {
             <BouncyName text={s.name} activeIndex={activeLetterIndex} />
             <p className="mt-6 font-display text-2xl font-semibold">{s.role}</p>
             <p className="mb-7 mt-3 max-w-xl text-xl">{s.tagline}</p>
-            <p className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 font-medium text-lilac">
-              <span className="size-2.5 animate-pulse rounded-full bg-sun" />{s.available}
-            </p>
+            <StatusTags
+              tags={
+                s.statusTags ??
+                (s.available ? [{ id: "default", label: s.available, show: true, live: true }] : [])
+              }
+            />
           </div>
         </section>
 

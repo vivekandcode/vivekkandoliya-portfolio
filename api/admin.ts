@@ -1,8 +1,8 @@
 import { ObjectId } from "mongodb";
 import { v2 as cloudinary } from "cloudinary";
-import { getDb } from "../_lib/db.js";
-import { isAdmin } from "../_lib/auth.js";
-import { json } from "../_lib/http.js";
+import { getDb } from "./_lib/db.js";
+import { isAdmin } from "./_lib/auth.js";
+import { json } from "./_lib/http.js";
 
 const COLLECTIONS = ["skills", "projects", "achievements", "gallery", "reviews"];
 

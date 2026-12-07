@@ -24,6 +24,8 @@ export const api = {
   reorder: (col: string, ids: string[]) => req(`/api/admin/${col}/reorder`, { method: "POST", body: body({ ids }) }),
   saveSettings: (s: object) => req("/api/admin/settings", { method: "PUT", body: body(s) }),
   sendReview: (r: object) => req("/api/review", { method: "POST", body: body(r) }),
+  sendContact: (c: { name: string; contact: string; message: string; website?: string }) =>
+    req("/api/contact", { method: "POST", body: body(c) }),
 
   /** Signed upload straight from the browser to Cloudinary. Returns the public_id to store. */
   async uploadImage(file: File): Promise<string> {

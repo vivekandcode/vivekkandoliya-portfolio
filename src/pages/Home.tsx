@@ -1,16 +1,18 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { useContent } from "../lib/useContent";
 import { img } from "../lib/cloudinary";
-import { buildAuroraBackground, buildLinearGradient, resolveColors } from "../lib/colors";
+import { buildLinearGradient, resolveColors } from "../lib/colors";
 import { BouncyName } from "../components/BouncyName";
 import { KeyboardBackdrop } from "../components/KeyboardBackdrop";
 import { SkillsBackdrop } from "../components/SkillsBackdrop";
 import { Section } from "../components/Section";
 import { BackToTop } from "../components/BackToTop";
 import { StatusTags } from "../components/StatusTags";
+import { Skeleton } from "../components/Skeleton";
+import { ContactForm } from "../components/ContactForm";
 
 export default function Home() {
-  const { settings: s, skills, projects, achievements, gallery, reviews } = useContent();
+  const { settings: s, skills, projects, achievements, gallery, reviews, loading } = useContent();
   const groups = [...new Set(skills.map((k) => k.group))];
   const [closed, setClosed] = useState<Record<string, boolean>>({});
   const [step, setStep] = useState(0);
@@ -18,8 +20,8 @@ export default function Home() {
   const toggleProject = (key: string, n: number) =>
     setClosed((prev) => ({ ...prev, [key]: isOpen(key, n) }));
 
-  const keyboardTyping = s.keyboardTyping !== false;
-  const highlightTitleOnType = keyboardTyping && s.highlightTitleOnType !== false;
+  const keyboardTyping = s.keyboardTyping === true;
+  const highlightTitleOnType = keyboardTyping && s.highlightTitleOnType === true;
 
   useEffect(() => {
     if (!keyboardTyping || !s.name.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -32,8 +34,17 @@ export default function Home() {
     !highlightTitleOnType || activeChar === " " ? -1 : s.name.slice(0, step).replace(/ /g, "").length;
 
   const colors = resolveColors(s.colors);
+  const nameAt = (i: number) => colors.nameTitle[i % colors.nameTitle.length];
+  const logoAt = (i: number) => colors.logo[i % colors.logo.length];
   const themeVars = {
-    "--name-bg": buildAuroraBackground(colors.nameTitle),
+    "--name-c0": nameAt(0),
+    "--name-c1": nameAt(1),
+    "--name-c2": nameAt(2),
+    "--name-c3": nameAt(3),
+    "--logo-c0": logoAt(0),
+    "--logo-c1": logoAt(1),
+    "--logo-c2": logoAt(2),
+    "--logo-c3": logoAt(3),
     "--project-hover-bg": buildLinearGradient("120deg", colors.projectHover),
     "--email-hover-bg": buildLinearGradient("120deg", colors.emailHover),
     "--nav-hover-color": colors.navHover,
@@ -41,13 +52,12 @@ export default function Home() {
   } as CSSProperties;
 
   return (
-    <div style={themeVars}>
+    <div style={themeVars} className="transition-colors duration-500">
       <header className="sticky top-0 z-40 bg-lilac/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
           <a
             href="#top"
-            style={{ background: `linear-gradient(135deg, ${colors.logo.join(", ")})` }}
-            className="rounded-lg px-2.5 py-0.5 font-display text-2xl font-extrabold text-slate-950 shadow-md shadow-sky-500/20 transition-transform duration-200 hover:scale-105"
+            className="logo-badge rounded-lg px-2.5 py-0.5 font-display text-2xl font-extrabold text-slate-950 shadow-md shadow-sky-500/20 hover:scale-105"
           >
             {s.name.split(" ").map((w) => w[0]).join("")}
           </a>
@@ -76,12 +86,19 @@ export default function Home() {
             <BouncyName text={s.name} activeIndex={activeLetterIndex} />
             <p className="mt-6 font-display text-2xl font-semibold">{s.role}</p>
             <p className="mb-7 mt-3 max-w-xl text-xl">{s.tagline}</p>
-            <StatusTags
-              tags={
-                s.statusTags ??
-                (s.available ? [{ id: "default", label: s.available, show: true, live: true }] : [])
-              }
-            />
+            {loading ? (
+              <div className="flex flex-wrap gap-2.5">
+                <Skeleton className="h-9 w-48 rounded-full" />
+                <Skeleton className="h-9 w-36 rounded-full" />
+              </div>
+            ) : (
+              <StatusTags
+                tags={
+                  s.statusTags ??
+                  (s.available ? [{ id: "default", label: s.available, show: true, live: true }] : [])
+                }
+              />
+            )}
           </div>
         </section>
 
@@ -89,27 +106,50 @@ export default function Home() {
           <SkillsBackdrop names={skills.map((k) => k.name)} />
           <div className="relative z-10">
             <Section id="skills" title="What I work with">
-              <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-                {groups.map((g) => (
-                  <div key={g}>
-                    <h3 className="font-display text-xl font-semibold">{g}</h3>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {skills.filter((k) => k.group === g).map((k) => (
-                        <li key={k._id ?? k.name} className="skill-tag-hover rounded-full border-2 border-ink bg-paper px-3 py-0.5 text-[0.95rem] font-medium transition hover:-rotate-3 hover:scale-105">
-                          {k.name}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+              {loading ? (
+                <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+                  {[0, 1, 2].map((g) => (
+                    <div key={g} className="grid gap-3">
+                      <Skeleton className="h-6 w-28" />
+                      <div className="flex flex-wrap gap-2">
+                        <Skeleton className="h-8 w-20 rounded-full" />
+                        <Skeleton className="h-8 w-24 rounded-full" />
+                        <Skeleton className="h-8 w-16 rounded-full" />
+                        <Skeleton className="h-8 w-20 rounded-full" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+                  {groups.map((g) => (
+                    <div key={g}>
+                      <h3 className="font-display text-xl font-semibold">{g}</h3>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {skills.filter((k) => k.group === g).map((k) => (
+                          <li key={k._id ?? k.name} className="skill-tag-hover rounded-full border-2 border-ink bg-paper px-3 py-0.5 text-[0.95rem] font-medium transition hover:-rotate-3 hover:scale-105">
+                            {k.name}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
             </Section>
           </div>
         </div>
 
         <Section id="projects" title="Things I've built">
           <div className="border-t-2 border-ink">
-            {projects.map((p, n) => {
+            {loading ? (
+              [0, 1, 2].map((n) => (
+                <div key={n} className="flex items-center justify-between gap-4 border-b-2 border-ink px-2 py-6 md:px-4">
+                  <Skeleton className="h-10 w-64 md:h-12 md:w-80" />
+                  <Skeleton className="h-5 w-12" />
+                </div>
+              ))
+            ) : projects.map((p, n) => {
               const key = p._id ?? p.title;
               const open = isOpen(key, n);
               return (
@@ -152,7 +192,18 @@ export default function Home() {
 
         <Section id="achievements" title="Wins and milestones">
           <ol className="grid gap-8 border-l-4 border-ink pl-6">
-            {achievements.map((a) => (
+            {loading ? (
+              [0, 1, 2].map((n) => (
+                <li key={n} className="relative grid gap-2 sm:grid-cols-[6rem_1fr] sm:gap-4">
+                  <span className="absolute -left-[2.15rem] top-2 size-4 rounded-full border-4 border-ink bg-flame" />
+                  <Skeleton className="h-7 w-16" />
+                  <div className="grid gap-2">
+                    <Skeleton className="h-6 w-48" />
+                    <Skeleton className="h-4 w-72 max-w-full" />
+                  </div>
+                </li>
+              ))
+            ) : achievements.map((a) => (
               <li key={a._id ?? a.title} className="relative grid gap-1 sm:grid-cols-[6rem_1fr] sm:gap-4">
                 <span className="absolute -left-[2.15rem] top-2 size-4 rounded-full border-4 border-ink bg-flame" />
                 <span className="font-display text-2xl font-extrabold">{a.year}</span>
@@ -186,17 +237,18 @@ export default function Home() {
         )}
 
         <Section id="contact" title="Let's build something">
-          <a href={`mailto:${s.email}`} className="break-all font-display text-[clamp(1.5rem,6.5vw,4.5rem)] font-extrabold leading-tight tracking-tight transition hover:-rotate-1 hover-rainbow-text">
-            {s.email}
-          </a>
-          <p className="mt-8 flex gap-6 font-semibold">
+          <ContactForm />
+          <p className="mt-8 flex justify-center gap-6 font-semibold">
             {s.links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="transition hover:text-flame">{l.label}</a>)}
           </p>
         </Section>
       </main>
 
-      <footer className="mx-auto max-w-5xl border-t-2 border-ink px-5 py-8 text-sm">
-        © {new Date().getFullYear()} {s.name}
+      <footer className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 border-t-2 border-ink px-5 py-8 text-sm">
+        <span>© {new Date().getFullYear()} {s.name}</span>
+        <a href={`mailto:${s.email}`} className="font-semibold transition hover-rainbow-text">
+          {s.email}
+        </a>
       </footer>
 
       <BackToTop />

@@ -4,15 +4,21 @@ import { DEFAULT_COLORS, resolveColors } from "../lib/colors";
 import type { ColorConfig } from "../types";
 import { Button } from "./Button";
 import { ColorPicker } from "./ColorPicker";
+import { Loader } from "./Loader";
 
 export function ColorSettings() {
   const [colors, setColors] = useState<ColorConfig>(DEFAULT_COLORS);
+  const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    api.content().then((c) => setColors(resolveColors(c.settings.colors)));
+    api.content()
+      .then((c) => setColors(resolveColors(c.settings.colors)))
+      .finally(() => setLoading(false));
   }, []);
+
+  if (loading) return <Loader label="Loading colors..." />;
 
   const updateField = <K extends keyof ColorConfig>(key: K, value: ColorConfig[K]) => {
     setSaved(false);

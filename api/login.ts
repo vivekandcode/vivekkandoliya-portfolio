@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import { authCookie, isAdmin, signToken } from "./_lib/auth";
-import { json } from "./_lib/http";
+import { authCookie, isAdmin, signToken } from "./_lib/auth.js";
+import { json } from "./_lib/http.js";
 
 export async function GET(req: Request) {
   return json({ admin: await isAdmin(req) });

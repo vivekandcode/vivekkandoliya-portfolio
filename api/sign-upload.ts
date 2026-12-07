@@ -1,6 +1,6 @@
 import { v2 as cloudinary } from "cloudinary";
-import { isAdmin } from "./_lib/auth";
-import { json } from "./_lib/http";
+import { isAdmin } from "./_lib/auth.js";
+import { json } from "./_lib/http.js";
 
 // Admin-only: the browser uploads straight to Cloudinary using this one-time signature.
 export async function POST(req: Request) {

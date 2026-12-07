@@ -1,5 +1,5 @@
-import { getDb } from "./_lib/db";
-import { json } from "./_lib/http";
+import { getDb } from "./_lib/db.js";
+import { json } from "./_lib/http.js";
 
 // Public: everything the homepage needs in a single, CDN-cached call.
 export async function GET() {

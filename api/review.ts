@@ -1,5 +1,5 @@
-import { getDb } from "./_lib/db";
-import { json } from "./_lib/http";
+import { getDb } from "./_lib/db.js";
+import { json } from "./_lib/http.js";
 
 // Public: visitors can submit a review; it stays hidden until you approve it in /admin.
 export async function POST(req: Request) {

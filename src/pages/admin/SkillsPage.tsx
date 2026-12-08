@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../../lib/api";
 import { Button } from "../../components/Button";
 import { Loader } from "../../components/Loader";
+import { SectionTitleField } from "../../components/SectionTitleField";
 import type { Skill } from "../../types";
 
 const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
@@ -65,6 +66,8 @@ export function SkillsPage() {
           {showNewGroup ? "Cancel" : "+ New Group"}
         </Button>
       </div>
+
+      <SectionTitleField settingKey="skillsTitle" fallback="What I work with" />
 
       {showNewGroup && (
         <form onSubmit={addNewGroup} className="flex flex-wrap gap-2 rounded-xl border border-ink/25 bg-lilac/40 p-3">

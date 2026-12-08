@@ -2,6 +2,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import { Button } from "./Button";
 
 const NAV_ITEMS = [
+  { to: "/admin/hero", label: "Hero" },
   { to: "/admin/animations", label: "Animations" },
   { to: "/admin/colors", label: "Section Colors" },
   { to: "/admin/status", label: "Status Tags" },

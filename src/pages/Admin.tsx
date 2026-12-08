@@ -9,6 +9,7 @@ const AnimationsPage = lazy(() => import("./admin/AnimationsPage").then((m) => (
 const ColorsPage = lazy(() => import("./admin/ColorsPage").then((m) => ({ default: m.ColorsPage })));
 const ContactPage = lazy(() => import("./admin/ContactPage").then((m) => ({ default: m.ContactPage })));
 const GalleryPage = lazy(() => import("./admin/GalleryPage").then((m) => ({ default: m.GalleryPage })));
+const HeroPage = lazy(() => import("./admin/HeroPage").then((m) => ({ default: m.HeroPage })));
 const MilestonesPage = lazy(() => import("./admin/MilestonesPage").then((m) => ({ default: m.MilestonesPage })));
 const ProjectsPage = lazy(() => import("./admin/ProjectsPage").then((m) => ({ default: m.ProjectsPage })));
 const SkillsPage = lazy(() => import("./admin/SkillsPage").then((m) => ({ default: m.SkillsPage })));
@@ -62,7 +63,8 @@ export default function Admin() {
     <Suspense fallback={<Loader label="Loading section..." />}>
       <Routes>
         <Route element={<AdminLayout onLogout={logout} />}>
-          <Route index element={<Navigate to="/admin/animations" replace />} />
+          <Route index element={<Navigate to="/admin/hero" replace />} />
+          <Route path="hero" element={<HeroPage />} />
           <Route path="animations" element={<AnimationsPage />} />
           <Route path="colors" element={<ColorsPage />} />
           <Route path="status" element={<StatusTagsPage />} />

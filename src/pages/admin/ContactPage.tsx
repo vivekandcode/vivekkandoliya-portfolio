@@ -11,6 +11,7 @@ interface LinkItem {
 }
 
 export function ContactPage() {
+  const [contactTitle, setContactTitle] = useState("Let's build something");
   const [email, setEmail] = useState("");
   const [links, setLinks] = useState<LinkItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -20,6 +21,7 @@ export function ContactPage() {
   useEffect(() => {
     api.content()
       .then((c) => {
+        setContactTitle(c.settings.contactTitle ?? "Let's build something");
         setEmail(c.settings.email ?? "");
         setLinks(c.settings.links ?? []);
       })
@@ -52,7 +54,11 @@ export function ContactPage() {
         .map((l) => ({ label: l.label.trim(), href: l.href.trim() }))
         .filter((l) => l.label && l.href);
       setLinks(cleanedLinks);
-      await api.saveSettings({ email: email.trim(), links: cleanedLinks });
+      await api.saveSettings({
+        contactTitle: contactTitle.trim() || "Let's build something",
+        email: email.trim(),
+        links: cleanedLinks,
+      });
       setSaved(true);
     } finally {
       setBusy(false);
@@ -68,6 +74,17 @@ export function ContactPage() {
           <Button isLoading={busy}>Save Contact</Button>
         </div>
       </div>
+
+      <label className="grid gap-1.5 text-sm font-semibold">
+        Section Title
+        <input
+          value={contactTitle}
+          onChange={(e) => { setSaved(false); setContactTitle(e.target.value); }}
+          placeholder="Let's build something"
+          required
+          className={input}
+        />
+      </label>
 
       <label className="grid gap-1.5 text-sm font-semibold">
         Email

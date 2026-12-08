@@ -26,11 +26,16 @@ export interface ColorConfig {
 
 export interface Settings {
   name: string; role: string; tagline: string; available: string; email: string;
+  logoText?: string;
   links: { label: string; href: string }[];
   keyboardTyping?: boolean;
   highlightTitleOnType?: boolean;
   statusTags?: StatusTag[];
   colors?: Partial<ColorConfig>;
+  skillsTitle?: string;
+  projectsTitle?: string;
+  achievementsTitle?: string;
+  contactTitle?: string;
 }
 export interface Skill extends Doc { group: string; name: string }
 export interface Project extends Doc {

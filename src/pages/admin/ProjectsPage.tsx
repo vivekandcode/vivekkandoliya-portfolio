@@ -3,6 +3,7 @@ import { api } from "../../lib/api";
 import { Button } from "../../components/Button";
 import { Checkbox } from "../../components/Checkbox";
 import { Loader } from "../../components/Loader";
+import { SectionTitleField } from "../../components/SectionTitleField";
 import type { Project } from "../../types";
 
 const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
@@ -86,6 +87,8 @@ export function ProjectsPage() {
           {showNew ? "Cancel" : "+ New Project"}
         </Button>
       </div>
+
+      <SectionTitleField settingKey="projectsTitle" fallback="Things I've built" />
 
       {showNew && renderForm(undefined, create, () => setShowNew(false))}
 

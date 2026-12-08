@@ -59,7 +59,7 @@ export default function Home() {
             href="#top"
             className="logo-badge rounded-lg px-2.5 py-0.5 font-display text-2xl font-extrabold text-slate-950 shadow-md shadow-sky-500/20 hover:scale-105"
           >
-            {s.name.split(" ").map((w) => w[0]).join("")}
+            {s.logoText || s.name.split(" ").map((w) => w[0]).join("")}
           </a>
           <nav className="flex gap-6 font-medium">
             {[
@@ -105,7 +105,7 @@ export default function Home() {
         <div className="relative overflow-hidden">
           <SkillsBackdrop names={skills.map((k) => k.name)} />
           <div className="relative z-10">
-            <Section id="skills" title="What I work with">
+            <Section id="skills" title={s.skillsTitle || "What I work with"}>
               {loading ? (
                 <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
                   {[0, 1, 2].map((g) => (
@@ -140,7 +140,7 @@ export default function Home() {
           </div>
         </div>
 
-        <Section id="projects" title="Things I've built">
+        <Section id="projects" title={s.projectsTitle || "Things I've built"}>
           <div className="border-t-2 border-ink">
             {loading ? (
               [0, 1, 2].map((n) => (
@@ -190,7 +190,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="achievements" title="Wins and milestones">
+        <Section id="achievements" title={s.achievementsTitle || "Wins and milestones"}>
           <ol className="grid gap-8 border-l-4 border-ink pl-6">
             {loading ? (
               [0, 1, 2].map((n) => (
@@ -236,7 +236,7 @@ export default function Home() {
           </Section>
         )}
 
-        <Section id="contact" title="Let's build something">
+        <Section id="contact" title={s.contactTitle || "Let's build something"}>
           <ContactForm />
           <p className="mt-8 flex justify-center gap-6 font-semibold">
             {s.links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="transition hover:text-flame">{l.label}</a>)}
@@ -245,7 +245,7 @@ export default function Home() {
       </main>
 
       <footer className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 border-t-2 border-ink px-5 py-8 text-sm">
-        <span>© {new Date().getFullYear()} {s.name}</span>
+        <span>© {new Date().getFullYear()} Vivek Kandoliya</span>
         <a href={`mailto:${s.email}`} className="font-semibold transition hover-rainbow-text">
           {s.email}
         </a>

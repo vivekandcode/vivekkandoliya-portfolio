@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../../lib/api";
 import { Button } from "../../components/Button";
 import { Loader } from "../../components/Loader";
+import { SectionTitleField } from "../../components/SectionTitleField";
 import type { Achievement } from "../../types";
 
 const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
@@ -75,6 +76,8 @@ export function MilestonesPage() {
           {showNew ? "Cancel" : "+ New Milestone"}
         </Button>
       </div>
+
+      <SectionTitleField settingKey="achievementsTitle" fallback="Wins and milestones" />
 
       {showNew && renderForm(undefined, create, () => setShowNew(false))}
 

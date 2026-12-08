@@ -24,6 +24,11 @@ export async function POST(req: Request) {
     return json({ error: "Recipient email is not configured" }, 500);
   }
 
+  const fromEnv = process.env.RESEND_FROM;
+  const from = fromEnv && !fromEnv.toLowerCase().includes("@gmail.com")
+    ? fromEnv
+    : "Portfolio Contact <onboarding@resend.dev>";
+
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -31,7 +36,7 @@ export async function POST(req: Request) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM || "Portfolio Contact <onboarding@resend.dev>",
+      from,
       to: [toEmail],
       subject: `Portfolio inquiry from ${name}`,
       text: `Name: ${name}\nContact: ${contact}\n\nMessage:\n${message}`,
@@ -39,8 +44,8 @@ export async function POST(req: Request) {
   });
 
   if (!res.ok) {
-    const err = await res.json().catch(() => null);
-    return json({ error: err?.message ?? "Failed to send email" }, 502);
+    console.error("Resend error:", await res.text().catch(() => res.statusText));
+    return json({ error: "Something went wrong" }, 502);
   }
 
   return json({ ok: true }, 200);

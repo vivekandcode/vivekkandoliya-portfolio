@@ -43,14 +43,14 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
           onClick={() => goTo(activeIndex - 1)}
           disabled={activeIndex === 0}
           aria-label="Previous resume"
-          className="absolute left-0 top-1/2 z-30 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper/95 text-ink shadow-md backdrop-blur-sm transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25"
+          className="absolute left-0 top-1/2 z-30 hidden size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper/95 text-ink shadow-md backdrop-blur-sm transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:flex"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="size-4" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
 
-        <div className="mx-auto grid w-[76%] sm:w-[80%]">
+        <div className="mx-auto grid w-[90%] min-w-0 grid-cols-1 items-start sm:w-[86%]">
           {items.map((item, i) => {
             const offset = i - activeIndex;
             const isActive = offset === 0;
@@ -61,9 +61,9 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
             if (isActive) {
               stateClass = "z-20 translate-x-0 scale-100 opacity-100 shadow-[0_14px_34px_rgba(0,0,0,0.45)]";
             } else if (isNext) {
-              stateClass = "z-10 translate-x-[10%] scale-[0.94] cursor-pointer opacity-65 hover:opacity-85";
+              stateClass = "z-10 translate-x-[7%] scale-[0.94] cursor-pointer opacity-65 hover:opacity-85";
             } else if (isPrev) {
-              stateClass = "z-10 -translate-x-[10%] scale-[0.94] cursor-pointer opacity-65 hover:opacity-85";
+              stateClass = "z-10 -translate-x-[7%] scale-[0.94] cursor-pointer opacity-65 hover:opacity-85";
             }
 
             return (
@@ -80,9 +80,9 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
                     goTo(i);
                   }
                 }}
-                className={`col-start-1 row-start-1 rounded-2xl transition-all duration-200 ease-out ${stateClass}`}
+                className={`col-start-1 row-start-1 w-full min-w-0 rounded-2xl transition-all duration-200 ease-out ${stateClass}`}
               >
-                <div className={isActive ? "" : "pointer-events-none"}>
+                <div className={`w-full min-w-0 ${isActive ? "" : "pointer-events-none"}`}>
                   <ResumeCard item={item} />
                 </div>
               </div>
@@ -95,7 +95,7 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
           onClick={() => goTo(activeIndex + 1)}
           disabled={activeIndex === items.length - 1}
           aria-label="Next resume"
-          className="absolute right-0 top-1/2 z-30 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper/95 text-ink shadow-md backdrop-blur-sm transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25"
+          className="absolute right-0 top-1/2 z-30 hidden size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper/95 text-ink shadow-md backdrop-blur-sm transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:flex"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="size-4" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -103,20 +103,46 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
         </button>
       </div>
 
-      <div className="flex items-center justify-center gap-2" role="tablist" aria-label="Resume slides">
-        {items.map((item, i) => (
-          <button
-            key={item._id ?? item.publicId}
-            type="button"
-            role="tab"
-            aria-selected={i === activeIndex}
-            aria-label={`Show ${item.label}`}
-            onClick={() => goTo(i)}
-            className={`h-2.5 rounded-full border border-ink transition-all duration-200 ${
-              i === activeIndex ? "w-7 border-flame bg-flame" : "w-2.5 bg-paper hover:bg-sun"
-            }`}
-          />
-        ))}
+      <div className="flex items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => goTo(activeIndex - 1)}
+          disabled={activeIndex === 0}
+          aria-label="Previous resume"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper text-ink transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:hidden"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="size-4" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+
+        <div className="flex items-center gap-2" role="tablist" aria-label="Resume slides">
+          {items.map((item, i) => (
+            <button
+              key={item._id ?? item.publicId}
+              type="button"
+              role="tab"
+              aria-selected={i === activeIndex}
+              aria-label={`Show ${item.label}`}
+              onClick={() => goTo(i)}
+              className={`h-2.5 rounded-full border border-ink transition-all duration-200 ${
+                i === activeIndex ? "w-7 border-flame bg-flame" : "w-2.5 bg-paper hover:bg-sun"
+              }`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => goTo(activeIndex + 1)}
+          disabled={activeIndex === items.length - 1}
+          aria-label="Next resume"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper text-ink transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:hidden"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="size-4" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
       </div>
     </div>
   );

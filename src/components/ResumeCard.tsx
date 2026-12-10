@@ -1,4 +1,5 @@
 import type { ResumeItem } from "../types";
+import { MarqueeText } from "./MarqueeText";
 import { ResumePreview, getDownloadUrl, getFileExtension } from "./ResumePreview";
 
 interface ResumeCardProps {
@@ -11,19 +12,23 @@ export function ResumeCard({ item }: ResumeCardProps) {
   const downloadUrl = getDownloadUrl(item.url, item.resourceType);
 
   return (
-    <article className="grid gap-4 rounded-2xl border-2 border-ink bg-paper p-5 transition-all duration-200 hover:border-flame hover:shadow-[0_0_14px_rgba(56,189,248,0.2)]">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3.5">
-          <span className="inline-flex shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-sun px-2.5 py-1 font-display text-xs font-extrabold tracking-wider text-flame">
+    <article className="flex w-full min-w-0 flex-col gap-3 overflow-hidden rounded-2xl border-2 border-ink bg-paper p-3 transition-all duration-200 hover:border-flame hover:shadow-[0_0_14px_rgba(56,189,248,0.2)] sm:gap-4 sm:p-5">
+      <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="flex min-w-0 items-center gap-2.5 sm:flex-1 sm:gap-3.5">
+          <span className="inline-flex shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-sun px-2 py-0.5 font-display text-[11px] font-extrabold tracking-wider text-flame sm:px-2.5 sm:py-1 sm:text-xs">
             {ext}
           </span>
-          <div className="min-w-0">
-            <h3 className="truncate font-display text-xl font-bold">{item.label}</h3>
-            <p className="truncate text-xs opacity-60">{item.fileName}</p>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-base font-bold sm:text-xl">
+              <MarqueeText text={item.label} />
+            </h3>
+            <p className="text-[11px] opacity-60 sm:text-xs">
+              <MarqueeText text={item.fileName} />
+            </p>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-4 font-semibold">
+        <div className="flex shrink-0 items-center justify-start gap-3 text-sm font-semibold sm:justify-end sm:gap-4 sm:text-base">
           <a
             href={item.url}
             target="_blank"

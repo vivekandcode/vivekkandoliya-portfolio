@@ -77,9 +77,9 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
 
   if (isImg) {
     return (
-      <div className="relative min-h-[200px] overflow-hidden rounded-xl border-2 border-ink bg-lilac/40">
+      <div className="relative w-full overflow-hidden rounded-xl border-2 border-ink bg-lilac/40">
         {!loaded && (
-          <div className="flex min-h-[200px] items-center justify-center">
+          <div className="flex aspect-[210/297] w-full items-center justify-center">
             <Loader label="Loading resume..." />
           </div>
         )}
@@ -89,7 +89,7 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
           loading="lazy"
           onLoad={() => setLoaded(true)}
           onError={() => setLoaded(true)}
-          className={`max-h-[760px] w-full object-contain ${loaded ? "block" : "hidden"}`}
+          className={`h-auto w-full ${loaded ? "block" : "hidden"}`}
         />
       </div>
     );
@@ -100,9 +100,9 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
 
     if (pdfPageUrl && !fullImgFailed) {
       return (
-        <div className="relative min-h-[240px] overflow-hidden rounded-xl border-2 border-ink bg-white/95">
+        <div className="relative w-full overflow-hidden rounded-xl border-2 border-ink bg-lilac/40">
           {!loaded && (
-            <div className="flex min-h-[240px] items-center justify-center bg-lilac/40">
+            <div className="flex aspect-[210/297] w-full items-center justify-center bg-lilac/40">
               <Loader label="Loading resume..." />
             </div>
           )}
@@ -114,14 +114,14 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
               setFullImgFailed(true);
               setLoaded(false);
             }}
-            className={`w-full object-contain ${loaded ? "block" : "hidden"}`}
+            className={`h-auto w-full ${loaded ? "block" : "hidden"}`}
           />
         </div>
       );
     }
 
     return (
-      <div className="relative h-[520px] overflow-hidden rounded-xl border-2 border-ink bg-lilac/40 md:h-[680px]">
+      <div className="relative aspect-[210/297] w-full overflow-hidden rounded-xl border-2 border-ink bg-lilac/40">
         {!loaded && (
           <div className="absolute inset-0 flex items-center justify-center bg-lilac/40">
             <Loader label="Loading resume..." />

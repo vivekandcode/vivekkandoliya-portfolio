@@ -5,7 +5,7 @@ import { Button } from "./Button";
 const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
 
 interface SectionTitleFieldProps {
-  settingKey: "skillsTitle" | "projectsTitle" | "achievementsTitle";
+  settingKey: "skillsTitle" | "projectsTitle" | "achievementsTitle" | "resumeTitle";
   fallback: string;
 }
 

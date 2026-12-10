@@ -2,7 +2,8 @@ import { useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { Button } from "./Button";
 
-const field = "rounded-lg border-2 border-ink bg-paper px-3.5 py-2 text-ink placeholder:text-ink/50";
+const field = "rounded-lg border border-ink bg-paper px-3.5 py-2 text-ink placeholder:text-ink/50";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ContactForm() {
   const [busy, setBusy] = useState(false);
@@ -13,16 +14,30 @@ export function ContactForm() {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
-    setBusy(true);
+    const name = ((f.get("name") as string) ?? "").trim();
+    const contact = ((f.get("contact") as string) ?? "").trim();
+    const message = ((f.get("message") as string) ?? "").trim();
+    const website = (f.get("website") as string) ?? "";
+
     setError("");
     setSent(false);
+
+    if (name.length < 2) {
+      setError("Please enter your name (at least 2 characters).");
+      return;
+    }
+    if (!EMAIL_RE.test(contact)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (message.length < 5) {
+      setError("Please enter a message (at least 5 characters).");
+      return;
+    }
+
+    setBusy(true);
     try {
-      await api.sendContact({
-        name: f.get("name") as string,
-        contact: f.get("contact") as string,
-        message: f.get("message") as string,
-        website: f.get("website") as string,
-      });
+      await api.sendContact({ name, contact, message, website });
       form.reset();
       setSent(true);
     } catch (err) {
@@ -33,12 +48,12 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={submit} className="mx-auto grid w-full max-w-3xl gap-3 rounded-2xl border-2 border-ink bg-paper p-6">
+    <form onSubmit={submit} className="grid w-full gap-3 rounded-2xl border border-ink bg-paper p-6">
       <h3 className="font-display text-xl font-bold">Send a message</h3>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-3 sm:grid-cols-2">
-        <input name="name" placeholder="Your name" required aria-label="Your name" className={field} />
-        <input name="contact" placeholder="Your email or phone" required aria-label="Your email or phone" className={field} />
+        <input name="name" placeholder="Your name" required minLength={2} maxLength={100} aria-label="Your name" className={field} />
+        <input name="contact" type="email" placeholder="Your email" required maxLength={150} aria-label="Your email" className={field} />
       </div>
       <textarea
         name="message"
@@ -51,7 +66,7 @@ export function ContactForm() {
       {error && <p role="alert" className="text-sm font-semibold text-flame">{error}</p>}
       {sent && <p className="text-sm font-semibold text-emerald-400">Message sent! I will get back to you soon.</p>}
       <div className="flex justify-start">
-        <Button isLoading={busy} className="px-5 py-2">Send message</Button>
+        <Button isLoading={busy} className="px-5">Send message</Button>
       </div>
     </form>
   );

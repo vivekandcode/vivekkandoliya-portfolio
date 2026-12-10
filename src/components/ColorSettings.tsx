@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
-import { DEFAULT_COLORS, resolveColors } from "../lib/colors";
+import { applyGlobalBackground, DEFAULT_COLORS, resolveColors } from "../lib/colors";
 import type { ColorConfig } from "../types";
 import { Button } from "./Button";
 import { ColorPicker } from "./ColorPicker";
@@ -14,7 +14,11 @@ export function ColorSettings() {
 
   useEffect(() => {
     api.content()
-      .then((c) => setColors(resolveColors(c.settings.colors)))
+      .then((c) => {
+        const resolved = resolveColors(c.settings.colors);
+        setColors(resolved);
+        applyGlobalBackground(resolved.globalBackground);
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -30,6 +34,7 @@ export function ColorSettings() {
     setSaved(false);
     try {
       await api.saveSettings({ colors: next });
+      applyGlobalBackground(next.globalBackground);
       setSaved(true);
     } finally {
       setBusy(false);
@@ -75,6 +80,12 @@ export function ColorSettings() {
           onChange={(v) => updateField("emailHover", v)}
         />
         <div className="grid gap-5 sm:grid-cols-2">
+          <ColorPicker
+            mode="single"
+            label="Global Background Color"
+            value={colors.globalBackground}
+            onChange={(v) => updateField("globalBackground", v)}
+          />
           <ColorPicker
             mode="single"
             label="Navbar Hover"

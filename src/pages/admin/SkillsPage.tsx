@@ -1,8 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../../lib/api";
+import { resizeIconFile } from "../../lib/imageResize";
 import { Button } from "../../components/Button";
 import { Loader } from "../../components/Loader";
 import { SectionTitleField } from "../../components/SectionTitleField";
+import { SkillIconControl } from "../../components/admin/SkillIconControl";
 import type { Skill } from "../../types";
 
 const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
@@ -16,10 +18,22 @@ export function SkillsPage() {
   const load = () => api.list<Skill>("skills").then(setItems).finally(() => setLoading(false));
   useEffect(() => { load(); }, []);
 
-  const addSkill = async (group: string, name: string) => {
+  const addSkill = async (group: string, name: string, iconFile?: File | null) => {
     setBusy(true);
     try {
-      await api.create<Skill>("skills", { group: group.trim(), name: name.trim() });
+      let iconUrl: string | undefined;
+      let iconPublicId: string | undefined;
+      if (iconFile && iconFile.size > 0) {
+        const small = await resizeIconFile(iconFile, 96);
+        const uploaded = await api.uploadFile(small);
+        iconUrl = uploaded.url;
+        iconPublicId = uploaded.publicId;
+      }
+      await api.create<Skill>("skills", {
+        group: group.trim(),
+        name: name.trim(),
+        ...(iconUrl ? { iconUrl, iconPublicId } : {}),
+      });
       await load();
     } finally { setBusy(false); }
   };
@@ -28,7 +42,7 @@ export function SkillsPage() {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
-    await addSkill(f.get("group") as string, f.get("name") as string);
+    await addSkill(f.get("group") as string, f.get("name") as string, f.get("icon") as File | null);
     form.reset();
     setShowNewGroup(false);
   };
@@ -37,14 +51,23 @@ export function SkillsPage() {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
-    await addSkill(group, f.get("name") as string);
+    await addSkill(group, f.get("name") as string, f.get("icon") as File | null);
     form.reset();
     setAddingGroup(null);
   };
 
-  const move = async (i: number, dir: -1 | 1) => {
+  const updateIcon = async (id: string, patch: { iconUrl: string; iconPublicId: string }) => {
+    await api.update("skills", id, patch);
+    setItems((prev) => prev.map((s) => (s._id === id ? { ...s, ...patch } : s)));
+  };
+
+  const move = async (entries: { skill: Skill; index: number }[], entryIndex: number, dir: -1 | 1) => {
+    const target = entries[entryIndex + dir];
+    if (!target) return;
+    const from = entries[entryIndex].index;
+    const to = target.index;
     const next = [...items];
-    [next[i], next[i + dir]] = [next[i + dir], next[i]];
+    [next[from], next[to]] = [next[to], next[from]];
     setItems(next);
     await api.reorder("skills", next.map((s) => s._id!));
   };
@@ -70,9 +93,10 @@ export function SkillsPage() {
       <SectionTitleField settingKey="skillsTitle" fallback="What I work with" />
 
       {showNewGroup && (
-        <form onSubmit={addNewGroup} className="flex flex-wrap gap-2 rounded-xl border border-ink/25 bg-lilac/40 p-3">
+        <form onSubmit={addNewGroup} className="flex flex-wrap items-center gap-2 rounded-xl border border-ink/25 bg-lilac/40 p-3">
           <input name="group" placeholder="Group name (e.g. Frontend)" required autoFocus className={input} />
           <input name="name" placeholder="First skill" required className={input} />
+          <input name="icon" type="file" accept="image/*" aria-label="Skill icon (optional)" className="text-xs" />
           <Button isLoading={busy}>Create Group</Button>
         </form>
       )}
@@ -92,19 +116,27 @@ export function SkillsPage() {
             </div>
 
             {addingGroup === group && (
-              <form onSubmit={(e) => addToGroup(e, group)} className="flex flex-wrap gap-2">
+              <form onSubmit={(e) => addToGroup(e, group)} className="flex flex-wrap items-center gap-2">
                 <input name="name" placeholder={`New skill in ${group}`} required autoFocus className={input} />
+                <input name="icon" type="file" accept="image/*" aria-label="Skill icon (optional)" className="text-xs" />
                 <Button isLoading={busy}>Add</Button>
               </form>
             )}
 
             <ul className="grid gap-2">
-              {entries.map(({ skill: s, index: i }) => (
-                <li key={s._id} className="flex items-center gap-2 rounded-lg border border-ink/20 px-3 py-2">
-                  <span className="flex-1 font-medium">{s.name}</span>
-                  <Button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move up">↑</Button>
-                  <Button type="button" disabled={i === items.length - 1} onClick={() => move(i, 1)} aria-label="Move down">↓</Button>
-                  <Button type="button" onClick={async () => { await api.remove("skills", s._id!); load(); }}>Delete</Button>
+              {entries.map(({ skill: s }, entryIndex) => (
+                <li key={s._id} className="flex flex-wrap items-center gap-2 rounded-lg border border-ink/20 px-3 py-2">
+                  <SkillIconControl
+                    iconUrl={s.iconUrl}
+                    onUploaded={(res) => updateIcon(s._id!, res)}
+                    onRemove={() => updateIcon(s._id!, { iconUrl: "", iconPublicId: "" })}
+                  />
+                  <span className="min-w-[100px] flex-1 font-medium">{s.name}</span>
+                  <div className="flex items-center gap-2">
+                    <Button type="button" disabled={entryIndex === 0} onClick={() => move(entries, entryIndex, -1)} aria-label="Move up">↑</Button>
+                    <Button type="button" disabled={entryIndex === entries.length - 1} onClick={() => move(entries, entryIndex, 1)} aria-label="Move down">↓</Button>
+                    <Button type="button" onClick={async () => { await api.remove("skills", s._id!); load(); }}>Delete</Button>
+                  </div>
                 </li>
               ))}
             </ul>

@@ -22,6 +22,7 @@ export interface ColorConfig {
   emailHover: string[];
   navHover: string;
   skillHover: string;
+  globalBackground: string;
 }
 
 export interface Settings {
@@ -35,17 +36,31 @@ export interface Settings {
   skillsTitle?: string;
   projectsTitle?: string;
   achievementsTitle?: string;
+  resumeTitle?: string;
   contactTitle?: string;
 }
-export interface Skill extends Doc { group: string; name: string }
+export interface Skill extends Doc {
+  group: string;
+  name: string;
+  iconUrl?: string;
+  iconPublicId?: string;
+}
 export interface Project extends Doc {
   title: string; year: string; blurb: string; tech: string[]; live?: string; repo?: string; visible?: boolean;
 }
 export interface Achievement extends Doc { year: string; title: string; detail: string }
 export interface GalleryItem extends Doc { publicId: string; caption?: string }
+export interface ResumeItem extends Doc {
+  label: string;
+  fileName: string;
+  publicId: string;
+  url: string;
+  resourceType?: string;
+  visible?: boolean;
+}
 export interface Review extends Doc { author: string; role?: string; text: string; approved?: boolean }
 
 export interface Content {
   settings: Settings; skills: Skill[]; projects: Project[];
-  achievements: Achievement[]; gallery: GalleryItem[]; reviews: Review[];
+  achievements: Achievement[]; gallery: GalleryItem[]; resumes: ResumeItem[]; reviews: Review[];
 }

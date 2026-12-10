@@ -12,6 +12,7 @@ const GalleryPage = lazy(() => import("./admin/GalleryPage").then((m) => ({ defa
 const HeroPage = lazy(() => import("./admin/HeroPage").then((m) => ({ default: m.HeroPage })));
 const MilestonesPage = lazy(() => import("./admin/MilestonesPage").then((m) => ({ default: m.MilestonesPage })));
 const ProjectsPage = lazy(() => import("./admin/ProjectsPage").then((m) => ({ default: m.ProjectsPage })));
+const ResumePage = lazy(() => import("./admin/ResumePage").then((m) => ({ default: m.ResumePage })));
 const SkillsPage = lazy(() => import("./admin/SkillsPage").then((m) => ({ default: m.SkillsPage })));
 const StatusTagsPage = lazy(() => import("./admin/StatusTagsPage").then((m) => ({ default: m.StatusTagsPage })));
 
@@ -72,6 +73,7 @@ export default function Admin() {
           <Route path="skills" element={<SkillsPage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="milestones" element={<MilestonesPage />} />
+          <Route path="resume" element={<ResumePage />} />
           <Route path="gallery" element={<GalleryPage />} />
         </Route>
       </Routes>

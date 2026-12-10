@@ -22,5 +22,6 @@ export const fallback: Content = {
   ],
   achievements: [{ year: "2026", title: "Hackathon winner", detail: "1st place out of 120 teams." }],
   gallery: [],
+  resumes: [],
   reviews: [],
 };

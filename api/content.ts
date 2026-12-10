@@ -7,18 +7,19 @@ export async function GET() {
   const list = (name: string, filter: object = {}) =>
     db.collection(name).find(filter).sort({ position: 1 }).toArray();
 
-  const [settings, skills, projects, achievements, gallery, reviews] = await Promise.all([
+  const [settings, skills, projects, achievements, gallery, resumes, reviews] = await Promise.all([
     db.collection<any>("settings").findOne({ _id: "main" }),
     list("skills"),
     list("projects", { visible: { $ne: false } }),
     list("achievements"),
     list("gallery"),
+    list("resumes", { visible: { $ne: false } }),
     list("reviews", { approved: true }),
   ]);
 
   return json(
-    { settings: settings ?? {}, skills, projects, achievements, gallery, reviews },
+    { settings: settings ?? {}, skills, projects, achievements, gallery, resumes, reviews },
     200,
-    { "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300" },
+    { "Cache-Control": "public, max-age=0, s-maxage=10, stale-while-revalidate=60" },
   );
 }

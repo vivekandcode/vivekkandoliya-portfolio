@@ -7,6 +7,7 @@ export const DEFAULT_COLORS: ColorConfig = {
   emailHover: ["#b0def2", "#dcbcfb", "#f4b8d6", "#f7d59c", "#aedbcc"],
   navHover: "#b0def2",
   skillHover: "#aedbcc",
+  globalBackground: "#0b1120",
 };
 
 export function resolveColors(partial?: Partial<ColorConfig>): ColorConfig {
@@ -17,7 +18,14 @@ export function resolveColors(partial?: Partial<ColorConfig>): ColorConfig {
     emailHover: partial?.emailHover?.length ? partial.emailHover : DEFAULT_COLORS.emailHover,
     navHover: partial?.navHover || DEFAULT_COLORS.navHover,
     skillHover: partial?.skillHover || DEFAULT_COLORS.skillHover,
+    globalBackground: partial?.globalBackground || DEFAULT_COLORS.globalBackground,
   };
+}
+
+export function applyGlobalBackground(color: string): void {
+  if (typeof document !== "undefined") {
+    document.documentElement.style.setProperty("--color-lilac", color);
+  }
 }
 
 export function buildLinearGradient(angle: string, colors: string[]): string {

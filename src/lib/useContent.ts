@@ -23,6 +23,7 @@ export function useContent(): ContentState {
           projects: c.projects?.length ? c.projects : fallback.projects,
           achievements: c.achievements?.length ? c.achievements : fallback.achievements,
           gallery: c.gallery ?? [],
+          resumes: c.resumes ?? [],
           reviews: c.reviews ?? [],
         });
       })

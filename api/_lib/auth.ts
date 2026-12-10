@@ -1,6 +1,10 @@
 import { SignJWT, jwtVerify } from "jose";
 
-const secret = () => new TextEncoder().encode(process.env.JWT_SECRET!);
+const secret = () => {
+  const jwtSecret = process.env.JWT_SECRET;
+  if (!jwtSecret) throw new Error("JWT_SECRET environment variable is not set");
+  return new TextEncoder().encode(jwtSecret);
+};
 const WEEK = 60 * 60 * 24 * 7;
 
 export const signToken = () =>

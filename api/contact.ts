@@ -1,6 +1,8 @@
 import { getDb } from "./_lib/db.js";
 import { json } from "./_lib/http.js";
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(req: Request) {
   const b = (await req.json()) as Record<string, string>;
   if (b.website) return json({ ok: true }); // honeypot
@@ -8,8 +10,14 @@ export async function POST(req: Request) {
   const name = (b.name ?? "").trim().slice(0, 100);
   const contact = (b.contact ?? "").trim().slice(0, 150);
   const message = (b.message ?? "").trim().slice(0, 2000);
-  if (!name || !contact || message.length < 5) {
-    return json({ error: "Name, contact info, and a message are required" }, 400);
+  if (name.length < 2) {
+    return json({ error: "Please enter a valid name (at least 2 characters)" }, 400);
+  }
+  if (!EMAIL_RE.test(contact)) {
+    return json({ error: "Please enter a valid email address" }, 400);
+  }
+  if (message.length < 5) {
+    return json({ error: "Please enter a message (at least 5 characters)" }, 400);
   }
 
   const apiKey = process.env.RESEND_API_KEY;

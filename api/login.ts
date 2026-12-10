@@ -11,8 +11,22 @@ export async function DELETE() {
 }
 
 export async function POST(req: Request) {
-  const { password } = (await req.json()) as { password?: string };
-  const ok = !!password && (await bcrypt.compare(password, process.env.ADMIN_PASSWORD_HASH!));
+  const hash = process.env.ADMIN_PASSWORD_HASH;
+  if (!hash) {
+    return json({ error: "Server misconfigured: ADMIN_PASSWORD_HASH is not set" }, 500);
+  }
+  if (!process.env.JWT_SECRET) {
+    return json({ error: "Server misconfigured: JWT_SECRET is not set" }, 500);
+  }
+
+  let password: string | undefined;
+  try {
+    ({ password } = (await req.json()) as { password?: string });
+  } catch {
+    return json({ error: "Invalid request body" }, 400);
+  }
+
+  const ok = !!password && (await bcrypt.compare(password, hash));
   if (!ok) {
     await new Promise((r) => setTimeout(r, 800)); // slow down brute force
     return json({ error: "Wrong password" }, 401);

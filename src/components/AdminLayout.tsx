@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { to: "/admin/skills", label: "Skills" },
   { to: "/admin/projects", label: "Projects" },
   { to: "/admin/milestones", label: "Milestones" },
+  { to: "/admin/resume", label: "Resume" },
   { to: "/admin/gallery", label: "Gallery" },
 ];
 
@@ -21,7 +22,7 @@ export function AdminLayout({ onLogout }: { onLogout: () => void }) {
         <div className="flex gap-2">
           <a
             href="/"
-            className="inline-flex items-center rounded-lg border-2 border-ink px-3 py-1 font-semibold transition hover:bg-sun"
+            className="inline-flex h-9 items-center justify-center rounded-lg border-2 border-ink px-3 font-semibold transition hover:bg-sun"
           >
             View site
           </a>

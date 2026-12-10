@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { useContent } from "../lib/useContent";
 import { img } from "../lib/cloudinary";
-import { buildLinearGradient, resolveColors } from "../lib/colors";
+import { applyGlobalBackground, buildLinearGradient, resolveColors } from "../lib/colors";
 import { BouncyName } from "../components/BouncyName";
 import { KeyboardBackdrop } from "../components/KeyboardBackdrop";
 import { SkillsBackdrop } from "../components/SkillsBackdrop";
@@ -10,10 +10,15 @@ import { BackToTop } from "../components/BackToTop";
 import { StatusTags } from "../components/StatusTags";
 import { Skeleton } from "../components/Skeleton";
 import { ContactForm } from "../components/ContactForm";
+import { Loader } from "../components/Loader";
+import { ResumeCarousel } from "../components/ResumeCarousel";
 
 export default function Home() {
-  const { settings: s, skills, projects, achievements, gallery, reviews, loading } = useContent();
+  const { settings: s, skills, projects, achievements, gallery, resumes, reviews, loading } = useContent();
   const groups = [...new Set(skills.map((k) => k.group))];
+  const skillIconMap = new Map(
+    skills.filter((k) => k.iconUrl).map((k) => [k.name.toLowerCase(), k.iconUrl!]),
+  );
   const [closed, setClosed] = useState<Record<string, boolean>>({});
   const [step, setStep] = useState(0);
   const isOpen = (key: string, n: number) => (key in closed ? !closed[key] : n === 0);
@@ -34,6 +39,9 @@ export default function Home() {
     !highlightTitleOnType || activeChar === " " ? -1 : s.name.slice(0, step).replace(/ /g, "").length;
 
   const colors = resolveColors(s.colors);
+  useEffect(() => {
+    applyGlobalBackground(colors.globalBackground);
+  }, [colors.globalBackground]);
   const nameAt = (i: number) => colors.nameTitle[i % colors.nameTitle.length];
   const logoAt = (i: number) => colors.logo[i % colors.logo.length];
   const themeVars = {
@@ -65,6 +73,7 @@ export default function Home() {
             {[
               { href: "#skills", label: "Skills", mobile: false },
               { href: "#projects", label: "Projects", mobile: false },
+              ...(resumes.length > 0 ? [{ href: "#resume", label: "Resume", mobile: false }] : []),
               { href: "#contact", label: "Contact", mobile: true },
             ].map(({ href, label, mobile }) => (
               <a
@@ -127,8 +136,11 @@ export default function Home() {
                       <h3 className="font-display text-xl font-semibold">{g}</h3>
                       <ul className="mt-3 flex flex-wrap gap-2">
                         {skills.filter((k) => k.group === g).map((k) => (
-                          <li key={k._id ?? k.name} className="skill-tag-hover rounded-full border-2 border-ink bg-paper px-3 py-0.5 text-[0.95rem] font-medium transition hover:-rotate-3 hover:scale-105">
-                            {k.name}
+                          <li key={k._id ?? k.name} className="skill-tag-hover inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-paper px-3 py-0.5 text-[0.95rem] font-medium transition hover:-rotate-3 hover:scale-105">
+                            {k.iconUrl && (
+                              <img src={k.iconUrl} alt="" loading="lazy" className="size-4 shrink-0 object-contain" />
+                            )}
+                            <span>{k.name}</span>
                           </li>
                         ))}
                       </ul>
@@ -168,14 +180,20 @@ export default function Home() {
                       <div className="px-2 pb-7 md:px-4">
                         <p className="max-w-xl">{p.blurb}</p>
                         <ul className="my-4 flex flex-wrap gap-2">
-                          {p.tech.map((t) => (
-                            <li
-                              key={t}
-                              className="rounded-full border-2 border-ink px-3 text-sm font-medium transition-all duration-300 group-hover:border-flame group-hover:text-flame group-hover:shadow-[0_0_12px_rgba(56,189,248,0.55),inset_0_0_8px_rgba(56,189,248,0.2)]"
-                            >
-                              {t}
-                            </li>
-                          ))}
+                          {p.tech.map((t) => {
+                            const icon = skillIconMap.get(t.toLowerCase());
+                            return (
+                              <li
+                                key={t}
+                                className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-0.5 text-sm font-medium transition-all duration-300 group-hover:border-flame group-hover:text-flame group-hover:shadow-[0_0_12px_rgba(56,189,248,0.55),inset_0_0_8px_rgba(56,189,248,0.2)]"
+                              >
+                                {icon && (
+                                  <img src={icon} alt="" loading="lazy" className="size-3.5 shrink-0 object-contain" />
+                                )}
+                                <span>{t}</span>
+                              </li>
+                            );
+                          })}
                         </ul>
                         <p className="flex gap-6 font-semibold">
                           {p.live && <a className="underline decoration-2 underline-offset-4 hover:text-flame" href={p.live} target="_blank" rel="noreferrer">View live</a>}
@@ -212,6 +230,18 @@ export default function Home() {
             ))}
           </ol>
         </Section>
+
+        {(loading || resumes.length > 0) && (
+          <Section id="resume" title={s.resumeTitle || "Resume"}>
+            {loading ? (
+              <div className="flex min-h-[200px] items-center justify-center rounded-2xl border-2 border-ink bg-paper p-6">
+                <Loader label="Loading resume..." />
+              </div>
+            ) : (
+              <ResumeCarousel items={resumes} />
+            )}
+          </Section>
+        )}
 
         {gallery.length > 0 && (
           <Section id="gallery" title="Gallery">

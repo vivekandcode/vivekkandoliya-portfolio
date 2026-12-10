@@ -5,7 +5,7 @@ import { getDb } from "./_lib/db";
 import { isAdmin } from "./_lib/auth";
 import { json } from "./_lib/http";
 
-const COLLECTIONS = ["skills", "projects", "achievements", "gallery", "reviews"];
+const COLLECTIONS = ["skills", "projects", "achievements", "gallery", "resumes", "reviews"];
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -55,14 +55,29 @@ export default async (req: Request) => {
 
   if (req.method === "PUT") {
     const { _id: _ignore, ...patch } = await req.json();
+    if (name === "skills" && "iconPublicId" in patch) {
+      const existing = await col.findOne({ _id });
+      if (existing?.iconPublicId && existing.iconPublicId !== patch.iconPublicId) {
+        await cloudinary.uploader.destroy(existing.iconPublicId, { resource_type: "image" });
+      }
+    }
     await col.updateOne({ _id }, { $set: patch });
     return json({ ok: true });
   }
 
   if (req.method === "DELETE") {
-    if (name === "gallery") {
+    if (name === "gallery" || name === "resumes") {
       const item = await col.findOne({ _id });
-      if (item?.publicId) await cloudinary.uploader.destroy(item.publicId);
+      if (item?.publicId) {
+        await cloudinary.uploader.destroy(item.publicId, {
+          resource_type: item.resourceType || "image",
+        });
+      }
+    } else if (name === "skills") {
+      const item = await col.findOne({ _id });
+      if (item?.iconPublicId) {
+        await cloudinary.uploader.destroy(item.iconPublicId, { resource_type: "image" });
+      }
     }
     await col.deleteOne({ _id });
     return json({ ok: true });

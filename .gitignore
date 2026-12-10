@@ -6,3 +6,4 @@ dist
 .netlify
 .vercel
 .env
+.env*

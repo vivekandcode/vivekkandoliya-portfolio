@@ -6,7 +6,7 @@ import { Loader } from "../../components/Loader";
 import { isWithinSchedule } from "../../components/StatusTags";
 import type { LiveSchedule, StatusTag } from "../../types";
 
-const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
+const input = "rounded-lg border border-ink/50 bg-paper px-3 py-1.5";
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const DEFAULT_SCHEDULE: LiveSchedule = { enabled: false, start: "09:00", end: "18:00", days: [1, 2, 3, 4, 5] };
 
@@ -47,7 +47,7 @@ function TagForm({
   };
 
   return (
-    <form onSubmit={submit} className="grid gap-3 rounded-xl border border-ink/25 bg-lilac/40 p-3">
+    <form onSubmit={submit} className="grid gap-3 rounded-xl border border-ink/50 bg-lilac/40 p-3">
       <div className="flex flex-wrap items-center gap-3">
         <input
           value={label}
@@ -65,7 +65,7 @@ function TagForm({
         />
       </div>
 
-      <div className="grid gap-2 border-t border-ink/15 pt-2">
+      <div className="grid gap-2 border-t border-ink/50 pt-2">
         <Checkbox
           label="Auto-set Live by schedule"
           checked={schedule.enabled}
@@ -169,7 +169,7 @@ export function StatusTagsPage() {
         {tags.map((t) => {
           const isLive = t.schedule?.enabled ? isWithinSchedule(t.schedule) : t.live;
           return (
-            <li key={t.id} className="grid gap-2 rounded-lg border border-ink/20 px-3 py-2">
+            <li key={t.id} className="grid gap-2 rounded-lg border border-ink/50 px-3 py-2">
               {editingId === t.id ? (
                 <TagForm
                   initial={t}

@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { Button } from "./Button";
 
-const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
+const input = "rounded-lg border border-ink/50 bg-paper px-3 py-1.5";
 
 interface SectionTitleFieldProps {
   settingKey: "skillsTitle" | "projectsTitle" | "achievementsTitle" | "resumeTitle";
@@ -34,7 +34,7 @@ export function SectionTitleField({ settingKey, fallback }: SectionTitleFieldPro
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-wrap items-center gap-2 rounded-xl border border-ink/25 bg-lilac/30 p-3">
+    <form onSubmit={submit} className="flex flex-wrap items-center gap-2 rounded-xl border border-ink/50 bg-lilac/30 p-3">
       <label className="text-sm font-semibold">Section Title</label>
       <input
         value={title}

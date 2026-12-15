@@ -28,7 +28,7 @@ export function BouncyName({ text, activeIndex }: { text: string; activeIndex?: 
 
   let i = 0;
   return (
-    <h1 ref={ref} aria-label={text} className="min-h-[1em] font-display font-extrabold leading-[0.9] tracking-tighter text-[clamp(3.5rem,14vw,11.5rem)]">
+    <h1 ref={ref} aria-label={text} className="min-h-[1em] font-display font-medium leading-[0.9] tracking-light text-[clamp(3.5rem,14vw,11.5rem)]">
       {displayed.split(" ").map((word, w) => (
         <span key={w} aria-hidden className="mr-[0.22em] inline-block whitespace-nowrap">
           {[...word].map((c) => {

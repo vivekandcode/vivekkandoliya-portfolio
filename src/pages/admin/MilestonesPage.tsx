@@ -5,7 +5,7 @@ import { Loader } from "../../components/Loader";
 import { SectionTitleField } from "../../components/SectionTitleField";
 import type { Achievement } from "../../types";
 
-const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
+const input = "rounded-lg border border-ink/50 bg-paper px-3 py-1.5";
 
 export function MilestonesPage() {
   const [items, setItems] = useState<Achievement[]>([]);
@@ -55,7 +55,7 @@ export function MilestonesPage() {
   };
 
   const renderForm = (m?: Achievement, onSubmit?: (e: FormEvent<HTMLFormElement>) => void, onCancel?: () => void) => (
-    <form onSubmit={onSubmit} className="grid gap-2 rounded-xl border border-ink/25 bg-lilac/40 p-4">
+    <form onSubmit={onSubmit} className="grid gap-2 rounded-xl border border-ink/50 bg-lilac/40 p-4">
       <div className="grid gap-2 sm:grid-cols-2">
         <input name="year" defaultValue={m?.year} placeholder="Year (e.g. 2025)" required className={input} />
         <input name="title" defaultValue={m?.title} placeholder="Title" required className={input} />
@@ -84,7 +84,7 @@ export function MilestonesPage() {
       {loading ? <Loader label="Loading milestones..." /> : (
       <ul className="grid gap-3">
         {items.map((m, i) => (
-          <li key={m._id} className="grid gap-2 rounded-xl border border-ink/25 bg-lilac/30 p-4">
+          <li key={m._id} className="grid gap-2 rounded-xl border border-ink/50 bg-lilac/30 p-4">
             {editingId === m._id ? (
               renderForm(m, (e) => update(e, m._id!), () => setEditingId(null))
             ) : (

@@ -7,7 +7,7 @@ import { SectionTitleField } from "../../components/SectionTitleField";
 import { SkillIconControl } from "../../components/admin/SkillIconControl";
 import type { Skill } from "../../types";
 
-const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
+const input = "rounded-lg border border-ink/50 bg-paper px-3 py-1.5";
 
 export function SkillsPage() {
   const [items, setItems] = useState<Skill[]>([]);
@@ -93,7 +93,7 @@ export function SkillsPage() {
       <SectionTitleField settingKey="skillsTitle" fallback="What I work with" />
 
       {showNewGroup && (
-        <form onSubmit={addNewGroup} className="flex flex-wrap items-center gap-2 rounded-xl border border-ink/25 bg-lilac/40 p-3">
+        <form onSubmit={addNewGroup} className="flex flex-wrap items-center gap-2 rounded-xl border border-ink/50 bg-lilac/40 p-3">
           <input name="group" placeholder="Group name (e.g. Frontend)" required autoFocus className={input} />
           <input name="name" placeholder="First skill" required className={input} />
           <input name="icon" type="file" accept="image/*" aria-label="Skill icon (optional)" className="text-xs" />
@@ -104,7 +104,7 @@ export function SkillsPage() {
       {loading ? <Loader label="Loading skills..." /> : (
       <div className="grid gap-4">
         {groups.map(([group, entries]) => (
-          <div key={group} className="grid gap-3 rounded-xl border border-ink/25 bg-lilac/30 p-4">
+          <div key={group} className="grid gap-3 rounded-xl border border-ink/50 bg-lilac/30 p-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-display text-lg font-bold">{group}</h3>
               <Button
@@ -125,7 +125,7 @@ export function SkillsPage() {
 
             <ul className="grid gap-2">
               {entries.map(({ skill: s }, entryIndex) => (
-                <li key={s._id} className="flex flex-wrap items-center gap-2 rounded-lg border border-ink/20 px-3 py-2">
+                <li key={s._id} className="flex flex-wrap items-center gap-2 rounded-lg border border-ink/50 px-3 py-2">
                   <SkillIconControl
                     iconUrl={s.iconUrl}
                     onUploaded={(res) => updateIcon(s._id!, res)}

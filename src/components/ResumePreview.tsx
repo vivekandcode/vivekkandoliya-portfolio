@@ -50,7 +50,7 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
 
     if (thumbSrc && !thumbFailed) {
       return (
-        <div className="relative h-40 w-full overflow-hidden border-b-2 border-ink/20 bg-paper">
+        <div className="relative h-40 w-full overflow-hidden border-b border-ink/50 bg-paper">
           <img
             src={thumbSrc}
             alt={fileName}
@@ -58,7 +58,7 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
             onError={() => setThumbFailed(true)}
             className="h-full w-full object-cover object-top transition duration-200 group-hover:scale-[1.02]"
           />
-          <span className="absolute right-2 top-2 rounded-md border border-ink/40 bg-lilac/90 px-2 py-0.5 font-display text-[11px] font-extrabold tracking-wider text-flame">
+          <span className="absolute right-2 top-2 rounded-md border border-ink/50 bg-lilac/90 px-2 py-0.5 font-display text-[11px] font-extrabold tracking-wider text-flame">
             {ext}
           </span>
         </div>
@@ -66,8 +66,8 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
     }
 
     return (
-      <div className="relative flex h-40 w-full flex-col items-center justify-center gap-2 border-b-2 border-ink/20 bg-paper/80 px-4 text-center">
-        <span className="inline-flex items-center justify-center rounded-xl border-2 border-ink bg-sun px-3 py-1.5 font-display text-sm font-extrabold tracking-wider text-flame">
+      <div className="relative flex h-40 w-full flex-col items-center justify-center gap-2 border-b border-ink/50 bg-paper/80 px-4 text-center">
+        <span className="inline-flex items-center justify-center rounded-xl border border-ink/50 bg-sun px-3 py-1.5 font-display text-sm font-extrabold tracking-wider text-flame">
           {ext}
         </span>
         <span className="line-clamp-1 max-w-full text-xs opacity-65">{fileName}</span>
@@ -77,7 +77,7 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
 
   if (isImg) {
     return (
-      <div className="relative w-full overflow-hidden rounded-xl border-2 border-ink bg-lilac/40">
+      <div className="relative w-full overflow-hidden rounded-xl border border-ink/50 bg-lilac/40">
         {!loaded && (
           <div className="flex aspect-[210/297] w-full items-center justify-center">
             <Loader label="Loading resume..." />
@@ -100,7 +100,7 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
 
     if (pdfPageUrl && !fullImgFailed) {
       return (
-        <div className="relative w-full overflow-hidden rounded-xl border-2 border-ink bg-lilac/40">
+        <div className="relative w-full overflow-hidden rounded-xl border border-ink/50 bg-lilac/40">
           {!loaded && (
             <div className="flex aspect-[210/297] w-full items-center justify-center bg-lilac/40">
               <Loader label="Loading resume..." />
@@ -121,7 +121,7 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
     }
 
     return (
-      <div className="relative aspect-[210/297] w-full overflow-hidden rounded-xl border-2 border-ink bg-lilac/40">
+      <div className="relative aspect-[210/297] w-full overflow-hidden rounded-xl border border-ink/50 bg-lilac/40">
         {!loaded && (
           <div className="absolute inset-0 flex items-center justify-center bg-lilac/40">
             <Loader label="Loading resume..." />
@@ -138,8 +138,8 @@ export function ResumePreview({ url, fileName, resourceType, mode = "full" }: Re
   }
 
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-ink/30 bg-lilac/30 px-4 py-12 text-center">
-      <span className="rounded-lg border-2 border-ink bg-sun px-3 py-1 font-display text-sm font-extrabold tracking-wider text-flame">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-ink/50 bg-lilac/30 px-4 py-12 text-center">
+      <span className="rounded-lg border border-ink/50 bg-sun px-3 py-1 font-display text-sm font-extrabold tracking-wider text-flame">
         {ext}
       </span>
       <p className="text-sm opacity-75">Inline preview is unavailable for .{ext.toLowerCase()} files. Use Open or Download above.</p>

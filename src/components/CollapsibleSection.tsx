@@ -11,7 +11,7 @@ export function CollapsibleSection({ title, defaultOpen = false, children }: Col
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <section className="rounded-xl border-2 border-ink bg-paper">
+    <section className="rounded-xl border border-ink/50 bg-paper">
       <Button
         type="button"
         aria-expanded={open}
@@ -23,7 +23,7 @@ export function CollapsibleSection({ title, defaultOpen = false, children }: Col
       </Button>
       <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
         <div className="overflow-hidden">
-          <div className="border-t border-ink/20 p-4">{children}</div>
+          <div className="border-t border-ink/50 p-4">{children}</div>
         </div>
       </div>
     </section>

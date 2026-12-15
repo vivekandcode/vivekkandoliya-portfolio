@@ -30,19 +30,17 @@ export function BackToTop() {
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${
-        showTop || launching ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
-      }`}
+      className={`fixed bottom-[76px] right-4 z-50 transition-all duration-300 ${showTop || launching ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+        }`}
     >
       <button
         type="button"
         aria-label="Back to top"
         onClick={scrollToTop}
-        className={`flex size-11 cursor-pointer items-center justify-center rounded-full border-2 bg-paper text-lg font-bold shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-flame hover:text-flame hover:shadow-[0_0_14px_rgba(56,189,248,0.5)] ${
-          launching
+        className={`flex size-[48px] cursor-pointer items-center justify-center rounded-full border bg-paper text-lg font-bold shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-flame hover:text-flame hover:shadow-[0_0_14px_rgba(56,189,248,0.5)] ${launching
             ? "-translate-y-3 scale-110 border-flame text-flame shadow-[0_0_20px_rgba(56,189,248,0.85)]"
-            : "border-ink"
-        }`}
+            : "border-ink/50"
+          }`}
       >
         ↑
       </button>

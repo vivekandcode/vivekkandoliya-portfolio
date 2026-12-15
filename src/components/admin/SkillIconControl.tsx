@@ -41,7 +41,7 @@ export function SkillIconControl({ iconUrl, disabled = false, onUploaded, onRemo
 
   return (
     <div className="flex items-center gap-2">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border-2 border-ink/30 bg-paper">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-ink/50 bg-paper">
         {iconUrl ? (
           <img src={iconUrl} alt="" className="size-6 object-contain" />
         ) : (

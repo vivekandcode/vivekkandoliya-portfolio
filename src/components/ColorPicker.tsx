@@ -46,14 +46,14 @@ export function ColorPicker(props: ColorPickerProps) {
             type="color"
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="h-9 w-12 cursor-pointer rounded-lg border-2 border-ink bg-paper p-0.5"
+            className="h-9 w-12 cursor-pointer rounded-lg border border-ink/50 bg-paper p-0.5"
           />
           <input
             type="text"
             aria-label={`${label} hex value`}
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="w-28 rounded-lg border-2 border-ink bg-paper px-2.5 py-1 font-mono text-sm"
+            className="w-28 rounded-lg border border-ink/50 bg-paper px-2.5 py-1 font-mono text-sm"
           />
           <div className="flex flex-wrap gap-1.5">
             {PRESET_SWATCHES.map((swatch) => (
@@ -95,19 +95,19 @@ export function ColorPicker(props: ColorPickerProps) {
 
       <div
         aria-label={`${label} gradient preview`}
-        className="h-3 w-full rounded-full border border-ink/30"
+        className="h-3 w-full rounded-full border border-ink/50"
         style={{ background: `linear-gradient(90deg, ${value.join(", ")})` }}
       />
 
       <div className="flex flex-wrap gap-2">
         {value.map((color, idx) => (
-          <div key={idx} className="flex items-center gap-1.5 rounded-lg border border-ink/25 bg-lilac/40 px-2 py-1">
+          <div key={idx} className="flex items-center gap-1.5 rounded-lg border border-ink/50 bg-lilac/40 px-2 py-1">
             <input
               type="color"
               aria-label={`${label} color ${idx + 1}`}
               value={color}
               onChange={(e) => updateColor(idx, e.target.value)}
-              className="h-7 w-9 cursor-pointer rounded border border-ink/40 bg-transparent p-0"
+              className="h-7 w-9 cursor-pointer rounded border border-ink/50 bg-transparent p-0"
             />
             <span className="font-mono text-xs">{color}</span>
             {value.length > minColors && (

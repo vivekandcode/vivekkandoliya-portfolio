@@ -8,6 +8,7 @@ import { Loader } from "../components/Loader";
 const AnimationsPage = lazy(() => import("./admin/AnimationsPage").then((m) => ({ default: m.AnimationsPage })));
 const ColorsPage = lazy(() => import("./admin/ColorsPage").then((m) => ({ default: m.ColorsPage })));
 const ContactPage = lazy(() => import("./admin/ContactPage").then((m) => ({ default: m.ContactPage })));
+const FooterPage = lazy(() => import("./admin/FooterPage").then((m) => ({ default: m.FooterPage })));
 const GalleryPage = lazy(() => import("./admin/GalleryPage").then((m) => ({ default: m.GalleryPage })));
 const HeroPage = lazy(() => import("./admin/HeroPage").then((m) => ({ default: m.HeroPage })));
 const MilestonesPage = lazy(() => import("./admin/MilestonesPage").then((m) => ({ default: m.MilestonesPage })));
@@ -16,7 +17,7 @@ const ResumePage = lazy(() => import("./admin/ResumePage").then((m) => ({ defaul
 const SkillsPage = lazy(() => import("./admin/SkillsPage").then((m) => ({ default: m.SkillsPage })));
 const StatusTagsPage = lazy(() => import("./admin/StatusTagsPage").then((m) => ({ default: m.StatusTagsPage })));
 
-const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
+const input = "rounded-lg border border-ink/50 bg-paper px-3 py-1.5";
 
 function Login({ onDone }: { onDone: () => void }) {
   const [error, setError] = useState("");
@@ -70,6 +71,7 @@ export default function Admin() {
           <Route path="colors" element={<ColorsPage />} />
           <Route path="status" element={<StatusTagsPage />} />
           <Route path="contact" element={<ContactPage />} />
+          <Route path="footer" element={<FooterPage />} />
           <Route path="skills" element={<SkillsPage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="milestones" element={<MilestonesPage />} />

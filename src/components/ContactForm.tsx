@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { Button } from "./Button";
 
-const field = "rounded-lg border border-ink bg-paper px-3.5 py-2 text-ink placeholder:text-ink/50";
+const field = "rounded-lg border border-ink/50 bg-paper px-3.5 py-2 text-ink placeholder:text-ink/50";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ContactForm() {
@@ -48,7 +48,7 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={submit} className="grid w-full gap-3 rounded-2xl border border-ink bg-paper p-6">
+    <form onSubmit={submit} className="grid w-full gap-3 rounded-2xl border border-ink/50 bg-paper p-6">
       <h3 className="font-display text-xl font-bold">Send a message</h3>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-3 sm:grid-cols-2">

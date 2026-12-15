@@ -3,7 +3,7 @@ import { api } from "../../lib/api";
 import { Button } from "../../components/Button";
 import { Loader } from "../../components/Loader";
 
-const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
+const input = "rounded-lg border border-ink/50 bg-paper px-3 py-1.5";
 
 interface HeroFields {
   logoText: string;

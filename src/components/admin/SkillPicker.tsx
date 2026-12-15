@@ -8,7 +8,7 @@ interface SkillPickerProps {
   onChange: (next: string[]) => void;
 }
 
-const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5 text-sm";
+const input = "rounded-lg border border-ink/50 bg-paper px-3 py-1.5 text-sm";
 
 /** Multi-select skill picker for project tech stacks, preserving any custom/legacy tags. */
 export function SkillPicker({ skills, value, onChange }: SkillPickerProps) {
@@ -37,7 +37,7 @@ export function SkillPicker({ skills, value, onChange }: SkillPickerProps) {
   };
 
   return (
-    <div className="grid gap-2.5 rounded-xl border border-ink/25 bg-paper/60 p-3">
+    <div className="grid gap-2.5 rounded-xl border border-ink/50 bg-paper/60 p-3">
       <span className="text-xs font-semibold opacity-75">Tech Stack (select from Skills)</span>
 
       {skills.length > 0 ? (
@@ -49,10 +49,10 @@ export function SkillPicker({ skills, value, onChange }: SkillPickerProps) {
                 key={s._id ?? s.name}
                 type="button"
                 onClick={() => toggle(s.name)}
-                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3 text-xs font-semibold transition ${
+                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
                   active
                     ? "border-flame bg-sun text-flame shadow-[0_0_10px_rgba(56,189,248,0.25)]"
-                    : "border-ink/30 bg-paper hover:border-ink"
+                    : "border-ink/50 bg-paper hover:border-ink"
                 }`}
               >
                 {s.iconUrl && <img src={s.iconUrl} alt="" className="size-4 shrink-0 object-contain" />}
@@ -74,7 +74,7 @@ export function SkillPicker({ skills, value, onChange }: SkillPickerProps) {
               type="button"
               onClick={() => toggle(tag)}
               title="Click to remove"
-              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border-2 border-flame bg-sun px-2.5 text-xs font-semibold text-flame"
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-flame bg-sun px-2.5 text-xs font-semibold text-flame"
             >
               <span>{tag}</span>
               <span aria-hidden="true">×</span>

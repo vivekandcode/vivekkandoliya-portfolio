@@ -43,7 +43,7 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
           onClick={() => goTo(activeIndex - 1)}
           disabled={activeIndex === 0}
           aria-label="Previous resume"
-          className="absolute left-0 top-1/2 z-30 hidden size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper/95 text-ink shadow-md backdrop-blur-sm transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:flex"
+          className="absolute left-0 top-1/2 z-30 hidden size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-ink/50 bg-paper/95 text-ink shadow-md backdrop-blur-sm transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:flex"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="size-4" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -95,7 +95,7 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
           onClick={() => goTo(activeIndex + 1)}
           disabled={activeIndex === items.length - 1}
           aria-label="Next resume"
-          className="absolute right-0 top-1/2 z-30 hidden size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper/95 text-ink shadow-md backdrop-blur-sm transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:flex"
+          className="absolute right-0 top-1/2 z-30 hidden size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-ink/50 bg-paper/95 text-ink shadow-md backdrop-blur-sm transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:flex"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="size-4" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -109,7 +109,7 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
           onClick={() => goTo(activeIndex - 1)}
           disabled={activeIndex === 0}
           aria-label="Previous resume"
-          className="flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper text-ink transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:hidden"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-ink/50 bg-paper text-ink transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:hidden"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="size-4" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -125,7 +125,7 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
               aria-selected={i === activeIndex}
               aria-label={`Show ${item.label}`}
               onClick={() => goTo(i)}
-              className={`h-2.5 rounded-full border border-ink transition-all duration-200 ${
+              className={`h-2.5 rounded-full border border-ink/50 transition-all duration-200 ${
                 i === activeIndex ? "w-7 border-flame bg-flame" : "w-2.5 bg-paper hover:bg-sun"
               }`}
             />
@@ -137,7 +137,7 @@ export function ResumeCarousel({ items }: ResumeCarouselProps) {
           onClick={() => goTo(activeIndex + 1)}
           disabled={activeIndex === items.length - 1}
           aria-label="Next resume"
-          className="flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-paper text-ink transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:hidden"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-ink/50 bg-paper text-ink transition hover:border-flame hover:bg-sun hover:text-flame disabled:cursor-not-allowed disabled:opacity-25 sm:hidden"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="size-4" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />

@@ -5,9 +5,10 @@ import { Checkbox } from "../../components/Checkbox";
 import { Loader } from "../../components/Loader";
 import { SectionTitleField } from "../../components/SectionTitleField";
 import { SkillPicker } from "../../components/admin/SkillPicker";
-import type { Project, Skill } from "../../types";
+import { RepoListField } from "../../components/admin/RepoListField";
+import type { Project, ProjectRepo, Skill } from "../../types";
 
-const input = "rounded-lg border-2 border-ink bg-paper px-3 py-1.5";
+const input = "rounded-lg border border-ink/50 bg-paper px-3 py-1.5";
 
 interface ProjectFormProps {
   project?: Project;
@@ -19,37 +20,48 @@ interface ProjectFormProps {
 
 function ProjectForm({ project, skills, busy, onSubmit, onCancel }: ProjectFormProps) {
   const [tech, setTech] = useState<string[]>(project?.tech ?? []);
+  const [repos, setRepos] = useState<ProjectRepo[]>(() =>
+    project?.repos?.length
+      ? project.repos
+      : project?.repo
+        ? [{ label: "GitHub", url: project.repo }]
+        : [],
+  );
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    const cleanedRepos = repos
+      .map((r) => ({ label: r.label.trim() || "GitHub", url: r.url.trim() }))
+      .filter((r) => r.url);
+
     await onSubmit({
       title: (f.get("title") as string).trim(),
       year: (f.get("year") as string).trim(),
       blurb: (f.get("blurb") as string).trim(),
       tech,
       live: (f.get("live") as string).trim() || undefined,
-      repo: (f.get("repo") as string).trim() || undefined,
+      repo: cleanedRepos[0]?.url || undefined,
+      repos: cleanedRepos,
       visible: f.get("visible") === "on",
     });
     if (!project) {
       e.currentTarget.reset();
       setTech([]);
+      setRepos([]);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-2.5 rounded-xl border border-ink/25 bg-lilac/40 p-4">
+    <form onSubmit={handleSubmit} className="grid gap-2.5 rounded-xl border border-ink/50 bg-lilac/40 p-4">
       <div className="grid gap-2 sm:grid-cols-2">
         <input name="title" defaultValue={project?.title} placeholder="Title" required className={input} />
         <input name="year" defaultValue={project?.year} placeholder="Year (e.g. 2025)" required className={input} />
       </div>
-      <textarea name="blurb" defaultValue={project?.blurb} placeholder="Short description" required rows={2} className={input} />
+      <textarea name="blurb" defaultValue={project?.blurb} placeholder="Description (supports Markdown: **bold**, lists, links, code)" required rows={5} className={input} />
       <SkillPicker skills={skills} value={tech} onChange={setTech} />
-      <div className="grid gap-2 sm:grid-cols-2">
-        <input name="live" defaultValue={project?.live} placeholder="Live URL (optional)" className={input} />
-        <input name="repo" defaultValue={project?.repo} placeholder="Repo URL (optional)" className={input} />
-      </div>
+      <input name="live" defaultValue={project?.live} placeholder="Live URL (optional)" className={input} />
+      <RepoListField value={repos} onChange={setRepos} />
       <Checkbox name="visible" label="Visible on site" defaultChecked={project ? project.visible !== false : true} />
       <div className="flex gap-2">
         <Button isLoading={busy}>{project ? "Save" : "Create Project"}</Button>
@@ -122,7 +134,7 @@ export function ProjectsPage() {
       {loading ? <Loader label="Loading projects..." /> : (
       <ul className="grid gap-3">
         {items.map((p, i) => (
-          <li key={p._id} className="grid gap-2 rounded-xl border border-ink/25 bg-lilac/30 p-4">
+          <li key={p._id} className="grid gap-2 rounded-xl border border-ink/50 bg-lilac/30 p-4">
             {editingId === p._id ? (
               <ProjectForm
                 project={p}

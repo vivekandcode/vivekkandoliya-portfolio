@@ -14,7 +14,7 @@ interface ResumeItemCardProps {
   onDelete: (id: string) => Promise<void>;
 }
 
-const input = "w-full rounded-lg border-2 border-ink bg-paper px-2.5 py-1 text-sm font-semibold";
+const input = "w-full rounded-lg border border-ink/50 bg-paper px-2.5 py-1 text-sm font-semibold";
 
 /** Google Drive-style admin card for managing a single resume file. */
 export function ResumeItemCard({
@@ -56,7 +56,7 @@ export function ResumeItemCard({
   };
 
   return (
-    <li className="group flex flex-col overflow-hidden rounded-xl border-2 border-ink/30 bg-lilac/30 transition hover:border-ink">
+    <li className="group flex flex-col overflow-hidden rounded-xl border border-ink/50 bg-lilac/30 transition hover:border-ink">
       <a href={item.url} target="_blank" rel="noopener noreferrer" title={`Open ${item.fileName}`}>
         <ResumePreview
           url={item.url}
@@ -99,7 +99,7 @@ export function ResumeItemCard({
           onChange={(e) => onToggleVisible(item._id!, e.target.checked)}
         />
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-1.5 border-t border-ink/15 pt-2.5">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-1.5 border-t border-ink/50 pt-2.5">
           <div className="flex items-center gap-1.5">
             <Button
               type="button"
@@ -130,7 +130,7 @@ export function ResumeItemCard({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center justify-center rounded-lg border-2 border-ink px-3 text-xs font-semibold transition hover:bg-sun"
+              className="inline-flex h-9 items-center justify-center rounded-lg border border-ink/50 px-3 text-xs font-semibold transition hover:bg-sun"
             >
               Open
             </a>

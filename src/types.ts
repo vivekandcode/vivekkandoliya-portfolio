@@ -38,6 +38,8 @@ export interface Settings {
   achievementsTitle?: string;
   resumeTitle?: string;
   contactTitle?: string;
+  footerName?: string;
+  footerTagline?: string;
 }
 export interface Skill extends Doc {
   group: string;
@@ -45,8 +47,20 @@ export interface Skill extends Doc {
   iconUrl?: string;
   iconPublicId?: string;
 }
+export interface ProjectRepo {
+  label: string;
+  url: string;
+}
+
 export interface Project extends Doc {
-  title: string; year: string; blurb: string; tech: string[]; live?: string; repo?: string; visible?: boolean;
+  title: string;
+  year: string;
+  blurb: string;
+  tech: string[];
+  live?: string;
+  repo?: string;
+  repos?: ProjectRepo[];
+  visible?: boolean;
 }
 export interface Achievement extends Doc { year: string; title: string; detail: string }
 export interface GalleryItem extends Doc { publicId: string; caption?: string }

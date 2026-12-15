@@ -51,12 +51,12 @@ export function FileDropUpload({
       }}
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
-      className={`grid cursor-pointer place-items-center gap-1.5 rounded-xl border-2 border-dashed p-6 text-center transition ${
+      className={`grid cursor-pointer place-items-center gap-1.5 rounded-xl border border-dashed p-6 text-center transition ${
         busy
-          ? "cursor-not-allowed border-ink/25 bg-lilac/20 opacity-60"
+          ? "cursor-not-allowed border-ink/50 bg-lilac/20 opacity-60"
           : dragging
             ? "border-flame bg-sun/80 shadow-[0_0_16px_rgba(56,189,248,0.25)]"
-            : "border-ink/40 bg-lilac/30 hover:border-flame hover:bg-sun/50"
+            : "border-ink/50 bg-lilac/30 hover:border-flame hover:bg-sun/50"
       }`}
     >
       <input
